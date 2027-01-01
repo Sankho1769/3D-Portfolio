@@ -6,9 +6,9 @@ import { CERTIFICATIONS, HACKATHONS } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Path tracing RIGHT along the etched arched stone bridge in ink-mountain-ascent.webp!
+// Path tracing RIGHT along the etched arched stone bridge into safe visible summit bounds
 const RUN_PATH =
-  'M 758 665 Q 880 568 1005 512 Q 1125 462 1205 385 Q 1265 322 1298 258';
+  'M 758 665 Q 880 568 1005 512 Q 1125 462 1185 385 Q 1218 338 1228 292';
 
 export function HackathonAscentScene() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ export function HackathonAscentScene() {
             const pt = pathEl.getPointAtLength(p * totalLen);
             runnerEl.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
 
-            const summit = p >= 0.88;
+            const summit = p >= 0.76;
             if (summit !== lastSummit) {
               lastSummit = summit;
               setReachedSummit(summit);
@@ -117,28 +117,49 @@ export function HackathonAscentScene() {
           {/* Invisible exact bridge guide path */}
           <path ref={trailRef} d={RUN_PATH} fill="none" stroke="#D7433B" strokeWidth="2" strokeDasharray="6 8" opacity="0.55" />
 
-          {/* Silhouette Traveler with fluttering vermilion scarf & glowing lantern / trophy */}
+          {/* Articulated Silhouette Traveler with fluttering vermilion scarf & glowing lantern / summit trophy */}
           <g ref={runnerRef} transform="translate(758, 665)">
-            <circle cx={reachedSummit ? 0 : 22} cy={reachedSummit ? -92 : -40} r={reachedSummit ? 60 : 38} fill="url(#vermilionAura)" />
-            <path d="M-4 -48 Q-28 -54 -48 -42 Q-30 -35 -6 -43 Z" fill="#D7433B" />
-            <line x1="0" y1="-22" x2={reachedSummit ? -9 : -15} y2="0" stroke="#171717" strokeWidth="6" strokeLinecap="round" />
-            <line x1="0" y1="-22" x2={reachedSummit ? 9 : 15} y2="0" stroke="#171717" strokeWidth="6" strokeLinecap="round" />
+            <circle cx={reachedSummit ? 0 : 22} cy={reachedSummit ? -96 : -40} r={reachedSummit ? 74 : 40} fill="url(#vermilionAura)" />
+            <path className="scarf-flutter" d="M-4 -48 Q-30 -56 -52 -42 Q-30 -34 -6 -42 Z" fill="#D7433B" />
+            <line
+              className={reachedSummit ? undefined : 'runner-leg-a'}
+              x1="0"
+              y1="-22"
+              x2={reachedSummit ? -9 : -12}
+              y2="0"
+              stroke="#171717"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+            <line
+              className={reachedSummit ? undefined : 'runner-leg-b'}
+              x1="0"
+              y1="-22"
+              x2={reachedSummit ? 9 : 12}
+              y2="0"
+              stroke="#171717"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
             <path d="M-8 -44 L8 -44 L10 -20 L-10 -20 Z" fill="#171717" />
             <circle cx="0" cy="-54" r="7" fill="#171717" />
             <polygon points="-16,-56 0,-68 16,-56" fill="#171717" />
 
             {reachedSummit ? (
-              <g>
-                <line x1="-7" y1="-42" x2="-12" y2="-74" stroke="#171717" strokeWidth="5" strokeLinecap="round" />
-                <line x1="7" y1="-42" x2="12" y2="-74" stroke="#171717" strokeWidth="5" strokeLinecap="round" />
-                <path d="M-13 -100 H13 L8 -78 H-8 Z" fill="#D7433B" stroke="#171717" strokeWidth="2" />
-                <rect x="-3.5" y="-78" width="7" height="8" fill="#171717" />
-                <rect x="-9" y="-71" width="18" height="4" fill="#171717" />
+              <g className="trophy-pulse">
+                <line x1="-8" y1="-44" x2="-15" y2="-82" stroke="#171717" strokeWidth="5.5" strokeLinecap="round" />
+                <line x1="8" y1="-44" x2="15" y2="-82" stroke="#171717" strokeWidth="5.5" strokeLinecap="round" />
+                {/* Large unmistakable glowing vermilion summit trophy */}
+                <path d="M-22 -124 H22 L14 -88 H-14 Z" fill="#D7433B" stroke="#171717" strokeWidth="2.8" />
+                <path d="M-22 -118 C-34 -116 -34 -96 -16 -96" fill="none" stroke="#171717" strokeWidth="2.5" />
+                <path d="M22 -118 C34 -116 34 -96 16 -96" fill="none" stroke="#171717" strokeWidth="2.5" />
+                <rect x="-5" y="-88" width="10" height="10" fill="#171717" />
+                <rect x="-14" y="-79" width="28" height="6" fill="#171717" />
               </g>
             ) : (
               <g>
                 <line x1="7" y1="-42" x2="24" y2="-36" stroke="#171717" strokeWidth="4.5" strokeLinecap="round" />
-                <circle cx="25" cy="-36" r="6.5" fill="#D7433B" stroke="#F4EFE5" strokeWidth="1.8" />
+                <circle cx="25" cy="-36" r="7" fill="#D7433B" stroke="#F4EFE5" strokeWidth="2" />
               </g>
             )}
           </g>

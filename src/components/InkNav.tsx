@@ -35,16 +35,16 @@ export function InkNav({ activeSection, isDarkBg }: InkNavProps) {
       <header className={`ink-nav ${isDarkBg ? 'is-dark' : 'is-light'}`} role="banner">
         <a
           href="#home"
+          className="ink-nav-brand-chip"
           onClick={(e) => {
             e.preventDefault();
             go('home');
           }}
           aria-label={`${OWNER.name} — Back to top`}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
         >
-          {/* Ink brush monogram "SB" with coral sun dot (original branding!) */}
-          <svg width="46" height="36" viewBox="0 0 64 48" fill="none" aria-hidden="true">
-            <circle cx="44" cy="14" r="9" fill="#E84C3D" />
+          {/* Ink brush monogram "SB" with vermilion sun dot (always legible over any art!) */}
+          <svg width="42" height="32" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+            <circle cx="44" cy="14" r="9" fill="#D7433B" />
             <text
               x="2"
               y="38"
@@ -53,14 +53,14 @@ export function InkNav({ activeSection, isDarkBg }: InkNavProps) {
               fontStyle="italic"
               fontSize="35"
               letterSpacing="-2"
-              fill={isDarkBg ? '#F8F8F8' : '#111111'}
+              fill={isDarkBg ? '#F8F8F8' : '#171717'}
             >
               SB
             </text>
           </svg>
         </a>
 
-        <nav aria-label="Primary navigation">
+        <nav aria-label="Primary navigation" className="ink-nav-links-chip">
           <ul className="ink-nav-links">
             {LINKS.map((link) => (
               <li key={link.id}>

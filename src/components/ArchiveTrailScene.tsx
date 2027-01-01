@@ -17,45 +17,23 @@ export function ArchiveTrailScene({ onOpen }: { onOpen: (p: ArchiveProject) => v
       id="archive"
       style={{
         position: 'relative',
+        zIndex: 2,
+        isolation: 'isolate',
         backgroundColor: 'var(--paper-sage)',
         overflow: 'hidden',
         paddingBlock: 'clamp(5rem, 10vh, 8rem)',
       }}
       aria-labelledby="archive-heading"
     >
-      {/* Rolling sage watercolor-ink hills & curved winding path (echoes video 01:14–01:22!) */}
-      <svg
-        viewBox="0 0 1440 700"
-        preserveAspectRatio="xMidYMax slice"
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
-        aria-hidden="true"
-      >
-        <circle cx="1120" cy="145" r="78" fill="#E89D4A" opacity="0.58" />
-        <path d="M0 320 Q340 200 720 290 T1440 240 V700 H0 Z" fill="#D5E3D8" />
-        <path d="M0 410 Q420 310 860 400 T1440 350 V700 H0 Z" fill="#B8CEBC" />
-        <path d="M0 520 Q380 450 780 535 T1440 485 V700 H0 Z" fill="#9BB9A2" />
-        {/* Winding dirt path */}
-        <path
-          d="M520 700 C560 580 760 520 710 420 C670 350 780 300 840 260"
-          fill="none"
-          stroke="#EAD8B8"
-          strokeWidth="62"
-          strokeLinecap="round"
-          opacity="0.72"
+      {/* Cohesive misty sage-paper woodblock etching backdrop */}
+      <picture className="scene-picture">
+        <source media="(max-width: 768px)" srcSet="/images/ink-archive-hills-sm.webp" />
+        <img
+          src="/images/ink-archive-hills.webp"
+          alt=""
+          aria-hidden="true"
         />
-        {/* Minimalist ink trees along hillside */}
-        {[
-          { x: 110, y: 370, s: 1.0 },
-          { x: 195, y: 395, s: 0.8 },
-          { x: 1240, y: 360, s: 1.05 },
-          { x: 1320, y: 395, s: 0.78 },
-        ].map((t, i) => (
-          <g key={i} transform={`translate(${t.x}, ${t.y}) scale(${t.s})`}>
-            <rect x="-4" y="0" width="8" height="44" fill="#3C322A" />
-            <circle cx="0" cy="-16" r="28" fill="#466F55" stroke="#1E3125" strokeWidth="2.5" />
-          </g>
-        ))}
-      </svg>
+      </picture>
 
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div

@@ -17,7 +17,6 @@ export function JourneyStage() {
   const cityBgRef = useRef<HTMLImageElement>(null);
   const smartLayerRef = useRef<HTMLDivElement>(null);
   const smartBgRef = useRef<HTMLImageElement>(null);
-  const trainRef = useRef<SVGGElement>(null);
   const orbitRef = useRef<SVGGElement>(null);
   const beat1Ref = useRef<HTMLDivElement>(null);
   const beat2Ref = useRef<HTMLDivElement>(null);
@@ -34,7 +33,7 @@ export function JourneyStage() {
         scrollTrigger: {
           trigger: stageRef.current,
           start: 'top top',
-          end: '+=290%',
+          end: '+=270%',
           pin: true,
           scrub: 0.65,
           anticipatePin: 1,
@@ -42,14 +41,8 @@ export function JourneyStage() {
         },
       });
 
-      // Beat 1: Subtle push on woodblock City bridge + passing ink train gliding left-to-right!
-      tl.fromTo(cityBgRef.current, { scale: 1.02 }, { scale: 1.09, ease: 'none', duration: 0.6 }, 0)
-        .fromTo(
-          trainRef.current,
-          { x: -460, opacity: 0.9 },
-          { x: 1580, opacity: 0.9, ease: 'none', duration: 0.56 },
-          0.08,
-        )
+      // Beat 1: Gentle push across woodblock City & bridge
+      tl.fromTo(cityBgRef.current, { scale: 1.02 }, { scale: 1.1, ease: 'none', duration: 0.6 }, 0)
         .to(beat1Ref.current, { y: -28, opacity: 0, duration: 0.1 }, 0.28);
 
       // Beat 2: Capabilities text slides cleanly in while Smart World begins dissolving in
@@ -117,45 +110,31 @@ export function JourneyStage() {
           </picture>
         </div>
 
-        {/* Animated ink train + rotating smart-teal orbital arcs */}
+        {/* Subtle rotating Smart-Teal orbital arcs only (zero mismatched flat SVG train!) */}
         <svg
           viewBox="0 0 1440 840"
           preserveAspectRatio="xMidYMax slice"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 2 }}
           aria-hidden="true"
         >
-          {/* Gliding streamlined ink train riding across the bridge deck */}
-          <g ref={trainRef} opacity="0">
-            {[0, 128, 256].map((ox, i) => (
-              <g key={ox} transform={`translate(${ox}, 584)`}>
-                <rect x="0" y="0" width="118" height="28" rx={i === 2 ? '12' : '3'} fill="#F4EFE5" stroke="#171717" strokeWidth="2.4" />
-                <rect x="0" y="18" width="118" height="5" fill="#D7433B" />
-                <rect x="14" y="6" width="18" height="9" fill="#171717" />
-                <rect x="40" y="6" width="18" height="9" fill="#171717" />
-                <rect x="66" y="6" width="18" height="9" fill="#171717" />
-              </g>
-            ))}
-          </g>
-
-          {/* Subtle rotating Smart-Teal orbital ring & orbiting data dot */}
           <g ref={orbitRef} opacity="0">
             <ellipse
               cx="985"
-              cy="385"
-              rx="295"
-              ry="108"
-              transform="rotate(-14 985 385)"
+              cy="395"
+              rx="285"
+              ry="104"
+              transform="rotate(-14 985 395)"
               fill="none"
               stroke="#2C8790"
               strokeWidth="2"
               strokeDasharray="10 8"
             />
-            <circle cx="1265" cy="340" r="7" fill="#2C8790" stroke="#F4EFE5" strokeWidth="2" />
-            <circle cx="715" cy="430" r="5" fill="#D7433B" />
+            <circle cx="1258" cy="350" r="7" fill="#2C8790" stroke="#F4EFE5" strokeWidth="2" />
+            <circle cx="722" cy="440" r="5" fill="#D7433B" />
           </g>
         </svg>
 
-        {/* Soft open-left paper scrim guaranteeing high contrast typography */}
+        {/* Feathered left paper scrim so copy reads cleanly without a hard seam */}
         <div
           aria-hidden="true"
           style={{
@@ -163,7 +142,7 @@ export function JourneyStage() {
             inset: 0,
             zIndex: 2,
             background:
-              'linear-gradient(95deg, rgba(244, 239, 229, 0.92) 0%, rgba(244, 239, 229, 0.72) 38%, transparent 66%)',
+              'linear-gradient(95deg, rgba(244, 239, 229, 0.9) 0%, rgba(244, 239, 229, 0.56) 34%, rgba(244, 239, 229, 0.12) 54%, transparent 72%)',
             pointerEvents: 'none',
           }}
         />
@@ -250,28 +229,6 @@ export function JourneyStage() {
               Enter 3D Room ↗
             </a>
           </div>
-        </div>
-      </div>
-
-      {/* Uploaded Vector Transition Strip from the asset pack! */}
-      <div
-        style={{
-          backgroundColor: 'var(--evolution-paper)',
-          borderTop: '1.5px solid rgba(23,23,23,0.14)',
-          borderBottom: '1.5px solid rgba(23,23,23,0.14)',
-          paddingBlock: '1.25rem',
-        }}
-      >
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--evolution-stone)' }}>
-            The Evolution Arc · Editable Vector Plate
-          </span>
-          <img
-            src="/ink-assets/04-transitions/nature-city-smart-transition.svg"
-            alt="Three-stage Nature to City to Smart vector transition diagram"
-            style={{ width: 'min(420px, 100%)', height: 'auto', border: '1px solid rgba(23,23,23,0.14)' }}
-            loading="lazy"
-          />
         </div>
       </div>
     </section>

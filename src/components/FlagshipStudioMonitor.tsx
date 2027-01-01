@@ -87,30 +87,35 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
           overflow: 'hidden',
         }}
       >
-        {/* Uploaded Technology Studio Vector Illustration Backdrop */}
-        <img
-          src="/ink-assets/06-project-showcases/technology-studio-project.svg"
-          alt=""
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 'auto 0 0 0',
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            opacity: 0.22,
-            pointerEvents: 'none',
-          }}
-        />
+        {/* Cohesive woodblock etched skyline backdrop (zero flat SVG clutter!) */}
+        <picture className="scene-picture">
+          <source media="(max-width: 768px)" srcSet="/images/ink-studio-backdrop-sm.webp" />
+          <img
+            src="/images/ink-studio-backdrop.webp"
+            alt=""
+            aria-hidden="true"
+            style={{ opacity: 0.78 }}
+          />
+        </picture>
 
-        <div className="container" style={{ position: 'relative', zIndex: 2, textAlign: 'center', marginBottom: '3.75rem' }}>
+        <div className="container" style={{ position: 'relative', zIndex: 2, textAlign: 'center', marginBottom: '2.75rem' }}>
           <h2
             className="font-display"
-            style={{ fontSize: 'clamp(2.3rem, 4.8vw, 4rem)', fontWeight: 700, color: '#111111' }}
+            style={{ fontSize: 'clamp(2.3rem, 4.8vw, 4rem)', fontWeight: 700, color: '#171717' }}
           >
-            AI Analytics <span style={{ fontStyle: 'italic', color: 'var(--cobalt)' }}>Studio</span>
+            AI Analytics <span style={{ fontStyle: 'italic', color: 'var(--evolution-smart-teal)' }}>Studio</span>
           </h2>
-          <p style={{ marginTop: '0.5rem', color: 'var(--ink-muted)', maxWidth: '52ch', marginInline: 'auto' }}>
+          <p
+            style={{
+              marginTop: '0.6rem',
+              color: 'var(--ink-soft)',
+              maxWidth: '52ch',
+              marginInline: 'auto',
+              background: 'rgba(244, 239, 229, 0.85)',
+              padding: '0.3rem 0.9rem',
+              display: 'inline-block',
+            }}
+          >
             {AI_PROJECT.description}
           </p>
         </div>

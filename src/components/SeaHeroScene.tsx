@@ -22,10 +22,9 @@ export function SeaHeroScene() {
       );
 
       gsap.from('.hero-ink-in', {
-        y: 26,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
+        y: 16,
+        duration: 0.65,
+        stagger: 0.06,
         ease: 'power3.out',
       });
 
@@ -113,12 +112,16 @@ export function SeaHeroScene() {
         <p
           className="hero-ink-in"
           style={{
+            display: 'inline-block',
             fontSize: '0.72rem',
             fontWeight: 700,
             letterSpacing: '0.24em',
             textTransform: 'uppercase',
             color: 'var(--evolution-crimson)',
-            marginBottom: '0.6rem',
+            background: 'rgba(244, 239, 229, 0.86)',
+            padding: '0.28rem 0.8rem',
+            border: '1px solid rgba(215, 67, 59, 0.25)',
+            marginBottom: '0.75rem',
           }}
         >
           Nature → City → Smart

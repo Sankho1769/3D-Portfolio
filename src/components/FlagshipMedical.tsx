@@ -67,19 +67,19 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
           />
         </picture>
 
-        {/* Soft open-left paper scrim */}
+        {/* Soft open-left paper scrim (feathered smoothly with zero seam) */}
         <div
           aria-hidden="true"
           style={{
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(95deg, rgba(244, 239, 229, 0.94) 0%, rgba(244, 239, 229, 0.78) 42%, transparent 68%)',
+              'linear-gradient(95deg, rgba(244, 239, 229, 0.92) 0%, rgba(244, 239, 229, 0.62) 34%, rgba(244, 239, 229, 0.14) 56%, transparent 72%)',
             pointerEvents: 'none',
           }}
         />
 
-        {/* Subtle live teal ECG heartbeat wave humming across the right-hand water reflection */}
+        {/* Subtle live teal ECG heartbeat wave gliding cleanly across the open lower water */}
         <svg
           viewBox="0 0 1440 840"
           preserveAspectRatio="xMidYMid slice"
@@ -87,14 +87,19 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
           aria-hidden="true"
         >
           <path
+            d="M780 732 L1380 732"
+            stroke="rgba(44, 135, 144, 0.28)"
+            strokeWidth="1.5"
+          />
+          <path
             className="ecg-pulse"
-            d="M895 628 L975 628 L998 602 L1020 658 L1046 552 L1074 686 L1098 608 L1120 628 L1280 628"
+            d="M780 732 L925 732 L948 708 L972 758 L998 672 L1026 782 L1052 710 L1076 732 L1380 732"
             fill="none"
             stroke="#2C8790"
-            strokeWidth="3.2"
+            strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            opacity="0.88"
+            opacity="0.92"
           />
         </svg>
 
