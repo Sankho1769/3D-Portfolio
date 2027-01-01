@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, FastForward } from 'lucide-react';
 import { OWNER } from '../data/portfolio';
+import { AmbientCanvas } from './AmbientCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,6 +11,9 @@ export function OpeningScene() {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLImageElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const sunRef = useRef<HTMLDivElement>(null);
+  const birdsRef = useRef<SVGGElement>(null);
+  const birdsFarRef = useRef<SVGGElement>(null);
   const introTlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
@@ -17,45 +21,54 @@ export function OpeningScene() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Crisp, quick opening reveal (under 1.1s total — never traps the visitor)
+      // Crisp cinematic opening entrance
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.fromTo(
         bgRef.current,
-        { scale: 1.1, opacity: 0.75 },
-        { scale: 1.0, opacity: 1, duration: 1.15 },
+        { scale: 1.16, opacity: 0.7 },
+        { scale: 1.03, opacity: 1, duration: 1.25 },
       )
         .fromTo(
+          sunRef.current,
+          { scale: 0.7, opacity: 0 },
+          { scale: 1, opacity: 0.85, duration: 1.2 },
+          '-=1.05',
+        )
+        .fromTo(
           '.hero-reveal',
-          { y: 28, opacity: 0 },
+          { y: 34, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.85, stagger: 0.1 },
-          '-=0.8',
+          '-=0.85',
         );
       introTlRef.current = tl;
 
-      // Scroll-driven camera push forward into the valley
-      gsap.to(bgRef.current, {
-        yPercent: 14,
-        scale: 1.12,
-        ease: 'none',
+      // Ambient bird glide
+      gsap.to('.bird-wing', {
+        scaleY: 0.35,
+        duration: 0.55,
+        repeat: -1,
+        yoyo: true,
+        stagger: 0.12,
+        ease: 'sine.inOut',
+        transformOrigin: 'center center',
+      });
+
+      // Scroll-driven camera push forward through the valley (like the reference hero!)
+      const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.6,
+          scrub: 0.65,
         },
       });
 
-      gsap.to(contentRef.current, {
-        yPercent: -18,
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '80% top',
-          scrub: 0.6,
-        },
-      });
+      scrollTl
+        .to(bgRef.current, { yPercent: 16, scale: 1.28, ease: 'none' }, 0)
+        .to(sunRef.current, { yPercent: -26, xPercent: 18, scale: 1.45, opacity: 0.95, ease: 'none' }, 0)
+        .to(birdsRef.current, { x: 420, y: -110, scale: 1.18, ease: 'none' }, 0)
+        .to(birdsFarRef.current, { x: -240, y: -70, ease: 'none' }, 0)
+        .to(contentRef.current, { yPercent: -28, opacity: 0, ease: 'none' }, 0);
     }, sectionRef);
 
     return () => ctx.revert();
@@ -89,7 +102,26 @@ export function OpeningScene() {
         />
       </picture>
 
-      {/* Atmospheric directional veil for crisp serif contrast without hiding the vista */}
+      {/* Luminous living sunrise orb echoing the reference hero's focal disc */}
+      <div
+        ref={sunRef}
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          left: '7%',
+          top: '29%',
+          width: 'clamp(170px, 22vw, 310px)',
+          aspectRatio: '1',
+          borderRadius: '50%',
+          background:
+            'radial-gradient(circle, rgba(255, 244, 200, 0.72) 0%, rgba(232, 184, 125, 0.34) 42%, rgba(212, 154, 90, 0) 72%)',
+          mixBlendMode: 'screen',
+          pointerEvents: 'none',
+          zIndex: -2,
+        }}
+      />
+
+      {/* Atmospheric veil for crisp serif contrast */}
       <div
         className="scene-veil"
         style={{
@@ -98,8 +130,9 @@ export function OpeningScene() {
         }}
       />
       <div className="mist-layer" aria-hidden="true" />
+      <AmbientCanvas variant="nature" count={36} />
 
-      {/* Subtle architectural arc motif framing the horizon */}
+      {/* Flying bird silhouettes gliding smoothly on scroll */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 900"
@@ -111,7 +144,6 @@ export function OpeningScene() {
           height: '100%',
           pointerEvents: 'none',
           zIndex: -1,
-          opacity: 0.24,
         }}
       >
         <path
@@ -120,19 +152,22 @@ export function OpeningScene() {
           stroke="#DCE6D6"
           strokeWidth="1"
           strokeDasharray="6 10"
+          opacity="0.22"
         />
-        <circle
-          cx="116"
-          cy="336"
-          r="190"
-          fill="none"
-          stroke="#F2F0E8"
-          strokeWidth="0.6"
-          opacity="0.35"
-        />
+        <g ref={birdsRef} fill="none" stroke="rgba(22, 42, 32, 0.72)" strokeWidth="2.4" strokeLinecap="round">
+          <path className="bird-wing" d="M520 260 Q532 246 544 260 Q556 246 568 260" />
+          <path className="bird-wing" d="M578 232 Q588 220 598 232 Q608 220 618 232" />
+          <path className="bird-wing" d="M630 272 Q639 262 648 272 Q657 262 666 272" />
+          <path className="bird-wing" d="M476 286 Q485 276 494 286 Q503 276 512 286" />
+        </g>
+        <g ref={birdsFarRef} fill="none" stroke="rgba(248, 250, 248, 0.55)" strokeWidth="1.6" strokeLinecap="round">
+          <path className="bird-wing" d="M980 210 Q987 202 994 210 Q1001 202 1008 210" />
+          <path className="bird-wing" d="M1022 226 Q1028 219 1034 226 Q1040 219 1046 226" />
+          <path className="bird-wing" d="M948 228 Q954 222 960 228 Q966 222 972 228" />
+        </g>
       </svg>
 
-      {/* Top spacing spacer for balanced composition */}
+      {/* Main editorial centerpiece */}
       <div className="container" ref={contentRef} style={{ marginTop: 'auto', marginBottom: 'auto' }}>
         <div style={{ maxWidth: '780px' }}>
           <p className="kicker hero-reveal" style={{ color: 'var(--evo-mist)', marginBottom: '1.25rem' }}>

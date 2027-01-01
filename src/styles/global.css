@@ -668,6 +668,63 @@ a {
   align-items: baseline;
 }
 
+/* Process mobile/desktop switch & sharp plaque entrance */
+.process-mobile-list {
+  display: none;
+}
+
+@keyframes plaquePop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.process-active-plaque {
+  animation: plaquePop 0.38s var(--ease-cinematic) both;
+}
+
+/* Living Flagship Project Motion Overlays */
+@keyframes ecgDraw {
+  0% { stroke-dashoffset: 620; opacity: 0.2; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.2; }
+}
+
+.ecg-wave {
+  stroke-dasharray: 620;
+  animation: ecgDraw 3.8s linear infinite;
+}
+
+@keyframes radarRipple {
+  0% { transform: scale(0.45); opacity: 0.85; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.radar-ripple {
+  transform-origin: center;
+  animation: radarRipple 3.2s ease-out infinite;
+}
+
+.radar-ripple-delay {
+  transform-origin: center;
+  animation: radarRipple 3.2s ease-out 1.4s infinite;
+}
+
+@keyframes driftCraft {
+  0%, 100% { transform: translateX(-18px) translateY(0px); }
+  50% { transform: translateX(22px) translateY(-4px); }
+}
+
+.drift-craft {
+  animation: driftCraft 11s ease-in-out infinite;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .world-rail {
@@ -706,6 +763,9 @@ a {
   }
   .process-svg-rail {
     display: none !important;
+  }
+  .process-mobile-list {
+    display: grid !important;
   }
 }
 

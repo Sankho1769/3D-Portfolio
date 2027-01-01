@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AmbientCanvas } from './AmbientCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,6 +96,7 @@ export function CityScene() {
             'linear-gradient(180deg, rgba(24, 24, 27, 0.88) 0%, rgba(30, 32, 36, 0.56) 36%, rgba(24, 24, 26, 0.78) 76%, rgba(26, 28, 32, 0.98) 100%)',
         }}
       />
+      <AmbientCanvas variant="city" count={26} />
 
       <div className="container">
         <div style={{ maxWidth: '720px' }}>

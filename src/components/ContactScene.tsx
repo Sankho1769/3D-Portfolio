@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Check, Copy, Github, Mail, Send, Trash2, X } from 'lucide-react';
 import { OWNER } from '../data/portfolio';
 
+import { AmbientCanvas } from './AmbientCanvas';
+
 gsap.registerPlugin(ScrollTrigger);
 
 export function ContactScene() {
@@ -22,17 +24,22 @@ export function ContactScene() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      gsap.to(bgRef.current, {
-        yPercent: 8,
-        scale: 1.06,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom bottom',
-          scrub: 0.6,
+      // Reference video 01:50 finale: calm cinematic camera PULL-BACK over the horizon!
+      gsap.fromTo(
+        bgRef.current,
+        { scale: 1.18, yPercent: 6 },
+        {
+          scale: 1.0,
+          yPercent: -2,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: 0.7,
+          },
         },
-      });
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -95,6 +102,32 @@ export function ContactScene() {
             'linear-gradient(100deg, rgba(5, 20, 30, 0.94) 0%, rgba(6, 26, 38, 0.8) 50%, rgba(6, 26, 38, 0.42) 84%, rgba(5, 20, 30, 0.72) 100%), linear-gradient(to bottom, rgba(9, 42, 60, 0.96) 0%, transparent 20%, transparent 72%, rgba(4, 14, 21, 0.98) 100%)',
         }}
       />
+      <AmbientCanvas variant="smart" count={32} />
+
+      {/* Peaceful drifting horizon rings & light-vessel gliding across the twilight river (homage to 01:50!) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 820"
+        preserveAspectRatio="xMidYMax slice"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          pointerEvents: 'none',
+          zIndex: -1,
+          opacity: 0.45,
+        }}
+      >
+        <g transform="translate(1060, 410)">
+          <circle r="150" fill="none" stroke="rgba(118,220,229,0.22)" strokeWidth="1" className="beacon-pulse" />
+          <circle r="220" fill="none" stroke="rgba(0,175,192,0.16)" strokeWidth="1" strokeDasharray="10 18" className="orbit-slow" />
+        </g>
+        <g className="drift-craft" transform="translate(920, 695)">
+          <path d="M0 10 Q32 0 68 10 L58 18 L10 18 Z" fill="rgba(5,24,36,0.9)" stroke="#76DCE5" strokeWidth="1.2" />
+          <line x1="16" y1="22" x2="52" y2="22" stroke="rgba(118,220,229,0.55)" strokeWidth="1.2" />
+        </g>
+      </svg>
 
       <div className="container" style={{ position: 'relative', marginBlock: 'auto' }}>
         <div

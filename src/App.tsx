@@ -89,9 +89,10 @@ export function App() {
         {/* Scene 02 — The Beginning (About & Beliefs) */}
         <BeginningScene />
 
-        {/* Scene 03 — The Transformation (Nature → City Scroll Morph + Evolution Panorama) */}
+        {/* Scene 03 — The Transformation (Nature → City Horizontal Kinetic Stage + Evolution Panorama) */}
         <TransformationBridge
           id="transform-nature-city"
+          mode="nature-to-city"
           kicker="Scene 03 · The Transformation"
           titleLine1="Paths become"
           titleItalic="bridges."
@@ -123,9 +124,10 @@ export function App() {
         {/* Scene 06 — Our Process (7-Stage Scroll-Drawn Journey) */}
         <ProcessScene />
 
-        {/* Scene 07 — Smart Evolution (City → Smart Scroll Morph) */}
+        {/* Scene 07 — Smart Evolution (City → Smart Kinetic Globe & Maglev Stage) */}
         <TransformationBridge
           id="smart"
+          mode="city-to-smart"
           kicker="Scene 07 · Smart Evolution"
           titleLine1="Architecture learns to"
           titleItalic="connect."

@@ -30,19 +30,50 @@ export function WorkScene({ onSelectFlagship }: WorkSceneProps) {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.flagship-band').forEach((band) => {
         const img = band.querySelector('img');
+        const copy = band.querySelector('.flagship-copy');
+        const ring = band.querySelector('.quest-progress-arc');
         if (img) {
           gsap.fromTo(
             img,
-            { scale: 1.09, yPercent: -5 },
+            { scale: 1.16, yPercent: -6 },
             {
               scale: 1.0,
-              yPercent: 5,
+              yPercent: 6,
               ease: 'none',
               scrollTrigger: {
                 trigger: band,
                 start: 'top bottom',
                 end: 'bottom top',
-                scrub: 0.7,
+                scrub: 0.65,
+              },
+            },
+          );
+        }
+        if (copy) {
+          gsap.from(copy, {
+            y: 44,
+            opacity: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: band,
+              start: 'top 68%',
+              once: true,
+            },
+          });
+        }
+        if (ring) {
+          gsap.fromTo(
+            ring,
+            { strokeDashoffset: 345 },
+            {
+              strokeDashoffset: 48,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: band,
+                start: 'top 75%',
+                end: 'bottom 35%',
+                scrub: 0.6,
               },
             },
           );
@@ -147,8 +178,66 @@ export function WorkScene({ onSelectFlagship }: WorkSceneProps) {
                 }}
               />
 
+              {/* Bespoke Living Story Micro-Visual for Each Project World */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 600 220"
+                style={{
+                  position: 'absolute',
+                  top: '12%',
+                  right: alignRight ? 'auto' : '6%',
+                  left: alignRight ? '6%' : 'auto',
+                  width: 'clamp(220px, 30vw, 420px)',
+                  height: 'auto',
+                  pointerEvents: 'none',
+                  zIndex: -1,
+                  opacity: 0.72,
+                }}
+              >
+                {project.id === 'medical-app' && (
+                  <>
+                    <line x1="0" y1="115" x2="600" y2="115" stroke="rgba(118,220,229,0.22)" strokeWidth="1" />
+                    <path
+                      className="ecg-wave"
+                      d="M0 115 L120 115 L150 92 L176 142 L205 40 L238 175 L268 96 L296 115 L410 115 L438 94 L462 136 L488 55 L516 158 L542 115 L600 115"
+                      fill="none"
+                      stroke="#76DCE5"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </>
+                )}
+                {project.id === 'gamified-learning' && (
+                  <g transform="translate(300, 110)">
+                    <circle r="76" fill="none" stroke="rgba(232,184,125,0.18)" strokeWidth="2" />
+                    <circle
+                      className="quest-progress-arc"
+                      r="76"
+                      fill="none"
+                      stroke="#E8B87D"
+                      strokeWidth="3.5"
+                      strokeDasharray="345 140"
+                      strokeDashoffset="345"
+                      strokeLinecap="round"
+                      transform="rotate(-90)"
+                    />
+                    <circle r="54" fill="none" stroke="rgba(232,184,125,0.28)" strokeWidth="1" strokeDasharray="6 8" className="orbit-slow" />
+                    <circle r="8" fill="#F8FAF8" />
+                  </g>
+                )}
+                {project.id === 'women-safety' && (
+                  <g transform="translate(300, 110)">
+                    <circle r="48" fill="none" stroke="#76DCE5" strokeWidth="1.8" className="radar-ripple" />
+                    <circle r="48" fill="none" stroke="#E8B87D" strokeWidth="1.5" className="radar-ripple-delay" />
+                    <circle r="18" fill="rgba(118,220,229,0.22)" stroke="#76DCE5" strokeWidth="2" />
+                    <circle r="5" fill="#FFFFFF" />
+                  </g>
+                )}
+              </svg>
+
               <div
-                className="container"
+                className="container flagship-copy"
                 style={{
                   display: 'flex',
                   justifyContent: alignRight ? 'flex-end' : 'flex-start',
