@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">City world illustration</title><desc id="desc">Hand-drawn cityscape with layered buildings, bridges, transit train, urban roads and vermilion accents.</desc><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EFE5"/><stop offset="1" stop-color="#EAE3D6"/></linearGradient>
+  <pattern id="papergrain" width="64" height="64" patternUnits="userSpaceOnUse">
+    <circle cx="7" cy="9" r="0.8" fill="#8C8275" opacity=".18"/><circle cx="38" cy="22" r=".65" fill="#8C8275" opacity=".14"/>
+    <circle cx="51" cy="52" r=".75" fill="#8C8275" opacity=".13"/><path d="M13 43l3-1M29 57l4-.8M55 8l2-.5" stroke="#8C8275" stroke-width=".7" opacity=".16"/>
+  </pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V9" stroke="#171717" stroke-width="1" opacity=".22"/></pattern>
+  <pattern id="redhatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V10" stroke="#D7433B" stroke-width="1" opacity=".34"/></pattern>
+  <filter id="softInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.1"/></filter>
+</defs><rect width="1920" height="1080" fill="#F4EFE5"/><rect width="1920" height="1080" fill="url(#papergrain)" opacity=".72"/>
+<g id="city-sky"><rect width="1920" height="1080" fill="url(#sky)"/><g id="sun" transform="translate(1370 275)"><circle r="172" fill="#D7433B"/><path d="M-145 -40q55 9 106 0t111 0M-162 8q61 8 124 0t136 0M-126 54q74 8 148 0t105 0" fill="none" stroke="#F4EFE5" stroke-width="8" opacity=".55"/><path d="M-170 118q70-7 142 0t186 0" fill="none" stroke="#F4EFE5" stroke-width="4" opacity=".28"/></g><g id="clouds" fill="none" stroke="#171717" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M180 235q30-55 91-30 23-74 99-39 36-31 76 7 66-4 74 55-60 30-123 13-80 34-145 0-40 14-72-6z"/><path d="M1040 160q29-44 74-22 26-58 83-25 31-21 62 7 51-1 58 42-42 23-92 10-55 24-101 0-49 15-84-12z"/><path d="M1585 390q24-35 63-18 16-48 65-22 28-19 53 5 40-1 46 34-35 20-72 9-48 19-86 0-36 11-69-8z"/></g>
+<path d="M0 600q200-85 360-24t320-18q205-90 410 8t360-6q245-75 470 36v270H0Z" fill="#D7D2C8" stroke="#171717" stroke-width="5"/></g>
+<g id="city-distant-buildings" stroke="#171717" stroke-width="5" fill="#E7E1D7">
+<path d="M150 590V410h115v180M177 410v-70h62v70M310 590V335h150v255M350 335V275h65v60M485 590V430h135v160M670 590V300h185v290M720 300V230h82v70M905 590V380h135v210M1060 590V245h185v345M1110 245V180h80v65M1280 590V360h145v230M1460 590V290h175v300M1510 290V205h75v85M1685 590V410h120v180"/>
+<path d="M185 455h18m32 0h18m-68 46h18m32 0h18M345 385h20m30 0h20m-70 50h20m30 0h20M710 365h24m35 0h24m-83 52h24m35 0h24M1100 310h25m40 0h25m-90 50h25m40 0h25M1500 350h22m35 0h22m-79 55h22m35 0h22" fill="none" stroke="#77746E" stroke-width="4"/>
+</g>
+<g id="city-bridge" fill="none" stroke="#171717" stroke-width="8"><path d="M0 740q300-22 520 0t465 0q300-22 475 0t460 0"/><path d="M245 740q8 175 130 175t145-175M990 740q7 155 122 155t127-155M1490 740q10 135 112 135t115-135"/><path d="M0 770H1920M0 800H1920" stroke-width="4"/></g>
+<g id="city-train" transform="translate(220 625)" stroke="#171717" stroke-width="6" fill="#F4EFE5"><path d="M0 0h650q54 0 54 52v46H0z"/><path d="M45 15h110v65H45zm140 0h110v65H185zm140 0h110v65H325zm140 0h110v65H465" fill="#C6D1D1"/><path d="M605 0q45 0 45 52v46h-75V0z" fill="#D7433B"/><path d="M40 98q0 32 32 32t32-32m410 0q0 32 32 32t32-32" fill="#171717"/><path d="M0 110h705" stroke-width="4"/></g>
+<g id="city-street" fill="none" stroke="#171717" stroke-width="6"><path d="M0 920q300-100 630-55t660-10q330-40 630 24M0 1000q320-95 640-45t650-15q310-40 630 30"/><path d="M760 1080l165-140 155 140" stroke-width="4"/><path d="M115 900q32-92 88-82 54 12 50 84M150 895q20-60 46-61"/></g>
+<g id="city-signals" fill="none" stroke="#D7433B" stroke-width="8"><path d="M1550 290q85-75 170 0M1585 325q52-42 104 0"/><circle cx="1637" cy="355" r="10" fill="#D7433B"/></g>
+<g id="city-birds" fill="none" stroke="#171717" stroke-width="5"><path d="M910 180q18-22 36 0 18-22 36 0M1010 230q17-20 34 0 17-20 34 0M1260 140q14-18 28 0 14-18 28 0"/></g>
+</svg>

@@ -3,18 +3,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, Copy, Trash2, X } from 'lucide-react';
 import { OWNER } from '../data/portfolio';
-import { InkSailboat, InkSeaForeground, InkSunRipples } from './InkArtPrimitives';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Exact visual echo of video 01:50:
- *   Pulls calmly back out to the opening ink sea, charcoal mountains,
- *   giant coral sun, gliding sailboat, and bold "Get in touch."!
- */
 export function SeaContactFinale() {
   const sectionRef = useRef<HTMLElement>(null);
-  const boatRef = useRef<HTMLDivElement>(null);
+  const bgRef = useRef<HTMLImageElement>(null);
   const [copied, setCopied] = useState(false);
   const [showBin, setShowBin] = useState(false);
 
@@ -24,16 +18,16 @@ export function SeaContactFinale() {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        boatRef.current,
-        { x: -120 },
+        bgRef.current,
+        { scale: 1.12 },
         {
-          x: 80,
+          scale: 1.0,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top bottom',
             end: 'bottom bottom',
-            scrub: 0.8,
+            scrub: 0.7,
           },
         },
       );
@@ -41,6 +35,15 @@ export function SeaContactFinale() {
 
     return () => ctx.revert();
   }, []);
+
+  useEffect(() => {
+    if (!showBin) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowBin(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showBin]);
 
   const copyEmail = async () => {
     try {
@@ -52,15 +55,6 @@ export function SeaContactFinale() {
     }
   };
 
-  useEffect(() => {
-    if (!showBin) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShowBin(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [showBin]);
-
   return (
     <section
       id="contact"
@@ -68,7 +62,7 @@ export function SeaContactFinale() {
       style={{
         position: 'relative',
         minHeight: '100svh',
-        backgroundColor: 'var(--paper)',
+        backgroundColor: 'var(--evolution-paper)',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
@@ -76,54 +70,35 @@ export function SeaContactFinale() {
       }}
       aria-labelledby="contact-heading"
     >
-      <svg
-        viewBox="0 0 1440 840"
-        preserveAspectRatio="xMidYMax slice"
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
-        aria-hidden="true"
-      >
-        <circle cx="720" cy="602" r="142" fill="#E84C3D" />
-        <rect x="572" y="552" width="296" height="4" fill="#F7F5F0" opacity="0.52" />
-        <rect x="578" y="572" width="284" height="5" fill="#F7F5F0" opacity="0.65" />
-        <rect x="560" y="598" width="320" height="160" fill="#F7F5F0" />
-        <InkSunRipples cx={720} yStart={612} width={310} />
+      {/* Calm pull-back to the exact uploaded Nature Ink Hero! */}
+      <picture className="scene-picture">
+        <source media="(max-width: 768px)" srcSet="/images/ink-nature-hero-sm.webp" />
+        <img
+          ref={bgRef}
+          src="/images/ink-nature-hero.webp"
+          alt="Serene woodblock mountains, sailboat, waterfall, and vermilion sun at dusk"
+          style={{ willChange: 'transform' }}
+        />
+      </picture>
 
-        {/* Calm parting charcoal mountains */}
-        <path d="M-40 600 L120 432 L250 492 L365 390 L495 510 L600 598 Z" fill="#C9C7C1" stroke="#1A1A1C" strokeWidth="2.4" />
-        <path d="M845 598 L965 495 L1100 375 L1245 470 L1375 415 L1490 520 L1490 598 Z" fill="#C9C7C1" stroke="#1A1A1C" strokeWidth="2.4" />
-
-        {/* Birds returning at dusk */}
-        <g fill="none" stroke="#141414" strokeWidth="2" strokeLinecap="round">
-          <path className="wing-flap" d="M980 420 Q987 412 994 420 Q1001 412 1008 420" />
-          <path className="wing-flap-slow" d="M1018 440 Q1024 434 1030 440 Q1036 434 1042 440" />
-          <path className="wing-flap" d="M950 444 Q955 439 960 444 Q965 439 970 444" />
-        </g>
-
-        <line x1="0" y1="598" x2="1440" y2="598" stroke="#141414" strokeWidth="2.2" />
-        <InkSeaForeground />
-      </svg>
-
-      {/* Sailboat drifting right-of-center just like 01:50 */}
+      {/* Soft paper scrim keeping centered contact call-to-action razor crisp */}
       <div
-        ref={boatRef}
+        aria-hidden="true"
         style={{
           position: 'absolute',
-          right: 'clamp(8%, 18vw, 24%)',
-          bottom: 'clamp(44px, 8vh, 80px)',
-          zIndex: 2,
+          inset: 0,
+          background:
+            'radial-gradient(ellipse 64% 48% at 50% 34%, rgba(244, 239, 229, 0.9) 0%, rgba(244, 239, 229, 0.62) 60%, rgba(244, 239, 229, 0.25) 100%)',
           pointerEvents: 'none',
         }}
-      >
-        <InkSailboat />
-      </div>
+      />
 
-      {/* Centered "Get in touch." typography */}
       <div
         style={{
           position: 'relative',
           zIndex: 3,
           textAlign: 'center',
-          paddingTop: 'clamp(6rem, 15vh, 10rem)',
+          paddingTop: 'clamp(7rem, 18vh, 11rem)',
           paddingInline: 'var(--gutter)',
         }}
       >
@@ -145,8 +120,8 @@ export function SeaContactFinale() {
             href={`mailto:${OWNER.email}`}
             style={{
               fontSize: 'clamp(1.05rem, 1.8vw, 1.38rem)',
-              fontWeight: 500,
-              borderBottom: '2px solid #111111',
+              fontWeight: 600,
+              borderBottom: '2px solid #171717',
               paddingBottom: '2px',
             }}
           >
@@ -165,9 +140,9 @@ export function SeaContactFinale() {
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
               padding: '0.32rem 0.65rem',
-              border: '1.8px solid #111',
-              background: copied ? '#E84C3D' : '#FFFFFF',
-              color: copied ? '#FFFFFF' : '#111111',
+              border: '1.8px solid #171717',
+              background: copied ? '#D7433B' : '#F4EFE5',
+              color: copied ? '#FFFFFF' : '#171717',
             }}
           >
             {copied ? <Check size={12} /> : <Copy size={12} />}
@@ -177,31 +152,22 @@ export function SeaContactFinale() {
 
         <div
           style={{
-            marginTop: '1.75rem',
+            marginTop: '1.8rem',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
             gap: '1.6rem',
             fontSize: '0.92rem',
-            fontWeight: 600,
+            fontWeight: 700,
           }}
         >
-          <a href={OWNER.githubUrl} target="_blank" rel="noreferrer" className="ink-link">
-            GitHub
-          </a>
-          <a href={OWNER.repoUrl} target="_blank" rel="noreferrer" className="ink-link">
-            Source Repo
-          </a>
-          <a href={OWNER.legacyRoomUrl} className="ink-link" style={{ color: 'var(--coral)' }}>
+          <a href={OWNER.githubUrl} target="_blank" rel="noreferrer" className="ink-link">GitHub</a>
+          <a href={OWNER.repoUrl} target="_blank" rel="noreferrer" className="ink-link">Source Repo</a>
+          <a href={OWNER.legacyRoomUrl} className="ink-link" style={{ color: 'var(--evolution-crimson)' }}>
             Original 3D Room ↗
           </a>
-          <button
-            type="button"
-            onClick={() => setShowBin(true)}
-            className="ink-link"
-          >
-            <Trash2 size={13} />
-            Negativity Bin
+          <button type="button" onClick={() => setShowBin(true)} className="ink-link">
+            <Trash2 size={13} /> Negativity Bin
           </button>
         </div>
       </div>
@@ -211,13 +177,14 @@ export function SeaContactFinale() {
           position: 'relative',
           zIndex: 4,
           textAlign: 'center',
-          padding: '1rem',
+          padding: '0.85rem 1rem',
           fontSize: '0.76rem',
-          color: '#F7F5F0',
-          opacity: 0.85,
+          fontWeight: 600,
+          color: '#171717',
+          background: 'rgba(244, 239, 229, 0.8)',
         }}
       >
-        © {new Date().getFullYear()} {OWNER.name} ({OWNER.handle})
+        © {new Date().getFullYear()} {OWNER.name} ({OWNER.handle}) · Nature → City → Smart
       </footer>
 
       {showBin && (
@@ -238,7 +205,7 @@ export function SeaContactFinale() {
             >
               <X size={20} />
             </button>
-            <Trash2 size={32} color="#E84C3D" style={{ margin: '0 auto 0.85rem' }} />
+            <Trash2 size={32} color="#D7433B" style={{ margin: '0 auto 0.85rem' }} />
             <h3 className="font-display" style={{ fontSize: '1.9rem', marginBottom: '0.65rem' }}>
               The Negativity Bin
             </h3>

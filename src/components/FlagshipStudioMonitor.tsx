@@ -87,28 +87,21 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
           overflow: 'hidden',
         }}
       >
-        {/* Faint cool-blue ink city skyline backdrop */}
-        <svg
-          viewBox="0 0 1440 840"
-          preserveAspectRatio="xMidYMax slice"
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', opacity: 0.45 }}
+        {/* Uploaded Technology Studio Vector Illustration Backdrop */}
+        <img
+          src="/ink-assets/06-project-showcases/technology-studio-project.svg"
+          alt=""
           aria-hidden="true"
-        >
-          {[
-            { x: 30, y: 340, w: 90, h: 500 },
-            { x: 140, y: 260, w: 120, h: 580 },
-            { x: 280, y: 310, w: 85, h: 530 },
-            { x: 390, y: 200, w: 140, h: 640 },
-            { x: 560, y: 280, w: 110, h: 560 },
-            { x: 700, y: 170, w: 130, h: 670 },
-            { x: 860, y: 240, w: 105, h: 600 },
-            { x: 990, y: 300, w: 125, h: 540 },
-            { x: 1140, y: 215, w: 140, h: 625 },
-            { x: 1310, y: 340, w: 110, h: 500 },
-          ].map((b, i) => (
-            <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={i % 2 === 0 ? '#D4E4ED' : '#C2D6E2'} stroke="#7C98A9" strokeWidth="1.5" />
-          ))}
-        </svg>
+          style={{
+            position: 'absolute',
+            inset: 'auto 0 0 0',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.22,
+            pointerEvents: 'none',
+          }}
+        />
 
         <div className="container" style={{ position: 'relative', zIndex: 2, textAlign: 'center', marginBottom: '3.75rem' }}>
           <h2

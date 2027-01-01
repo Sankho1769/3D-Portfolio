@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Nature world illustration</title><desc id="desc">Hand-drawn panoramic nature scene with ink mountains, forest, waterfall, river, sailboat and vermilion sun.</desc><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EFE5"/><stop offset="1" stop-color="#EAE3D6"/></linearGradient>
+  <pattern id="papergrain" width="64" height="64" patternUnits="userSpaceOnUse">
+    <circle cx="7" cy="9" r="0.8" fill="#8C8275" opacity=".18"/><circle cx="38" cy="22" r=".65" fill="#8C8275" opacity=".14"/>
+    <circle cx="51" cy="52" r=".75" fill="#8C8275" opacity=".13"/><path d="M13 43l3-1M29 57l4-.8M55 8l2-.5" stroke="#8C8275" stroke-width=".7" opacity=".16"/>
+  </pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V9" stroke="#171717" stroke-width="1" opacity=".22"/></pattern>
+  <pattern id="redhatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V10" stroke="#D7433B" stroke-width="1" opacity=".34"/></pattern>
+  <filter id="softInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.1"/></filter>
+</defs><rect width="1920" height="1080" fill="#F4EFE5"/><rect width="1920" height="1080" fill="url(#papergrain)" opacity=".72"/>
+<g id="nature-background">
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#sky)"/><g id="sun" transform="translate(1370 275)"><circle r="172" fill="#D7433B"/><path d="M-145 -40q55 9 106 0t111 0M-162 8q61 8 124 0t136 0M-126 54q74 8 148 0t105 0" fill="none" stroke="#F4EFE5" stroke-width="8" opacity=".55"/><path d="M-170 118q70-7 142 0t186 0" fill="none" stroke="#F4EFE5" stroke-width="4" opacity=".28"/></g><g id="clouds" fill="none" stroke="#171717" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M180 235q30-55 91-30 23-74 99-39 36-31 76 7 66-4 74 55-60 30-123 13-80 34-145 0-40 14-72-6z"/><path d="M1040 160q29-44 74-22 26-58 83-25 31-21 62 7 51-1 58 42-42 23-92 10-55 24-101 0-49 15-84-12z"/><path d="M1585 390q24-35 63-18 16-48 65-22 28-19 53 5 40-1 46 34-35 20-72 9-48 19-86 0-36 11-69-8z"/></g><g id="birds" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"><path d="M680 185q22-27 42 0 20-27 43 0M780 235q18-21 36 0 18-21 36 0M920 160q15-18 30 0 15-18 30 0M1620 175q18-23 36 0 18-23 36 0"/></g>
+  <path d="M0 520L170 380 285 430 430 290 555 380 715 260 875 420 1030 300 1190 440 1350 315 1510 440 1670 330 1920 465V780H0Z" fill="#D8D2C8" stroke="#171717" stroke-width="5"/>
+  <path d="M0 520L170 380 285 430 430 290 555 380 715 260 875 420 1030 300 1190 440 1350 315 1510 440 1670 330 1920 465" fill="none" stroke="#171717" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M330 385l100-95 40 65 70 28M635 370l80-110 58 99M980 420l50-120 61 80M1300 400l52-84 66 113" fill="none" stroke="#77746E" stroke-width="4"/>
+  <path d="M0 635q140-110 290-45t300-16q180-95 355-2t320-8q155-72 330 4t325-18V1080H0Z" fill="#C8C6BA" stroke="#171717" stroke-width="5"/>
+  <path d="M0 635q140-110 290-45t300-16q180-95 355-2t320-8q155-72 330 4t325-18" fill="none" stroke="#171717" stroke-width="7"/>
+  <path d="M0 740q180-45 325 30t310-6q230-80 435 6t420-8q230-55 430 8" fill="none" stroke="#77746E" stroke-width="4" opacity=".8"/>
+</g>
+<g id="nature-forest" fill="none" stroke="#171717" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 760q80-175 155-170 85-6 135 176M70 760q55-125 90-126M120 760q50-100 110-112" stroke-width="9"/>
+  <path d="M250 770q40-110 88-108 55-2 82 118M300 760q32-70 57-72M360 770q36-72 68-79" stroke-width="7"/>
+  <path d="M1460 745q50-145 120-130 75 8 92 147M1510 745q42-98 87-94M1600 755q46-100 93-102" stroke-width="8"/>
+  <path d="M1710 780q38-90 76-92 47 3 65 94M1750 780q25-61 52-65" stroke-width="7"/>
+</g>
+<g id="waterfall" fill="none" stroke="#171717" stroke-width="5">
+  <path d="M285 528q25 45 2 100t30 125q22 42 0 94M328 530q22 48 4 91t22 112q16 52 9 106M370 532q18 46 0 89t18 99q10 49 6 104"/>
+  <path d="M250 846q55-24 112 0t105 0M230 868q58-22 121 0t116 0" stroke-width="4"/>
+</g>
+<g id="nature-river"><path d="M0 900q210-68 390 12t350 22q230-60 395 18t350 0q210-48 435 14v114H0Z" fill="#E6E0D5" stroke="#171717" stroke-width="6"/><path d="M0 946q190-52 365 9t366 15q205-60 401 5t390-4q205-42 398 8M85 1000q190-32 330 12t300 2q220-40 390 7t365-7q150-22 360 6" fill="none" stroke="#77746E" stroke-width="4"/><path d="M920 920q100 18 170 5t170 12" fill="none" stroke="#D7433B" stroke-width="9" opacity=".65"/></g>
+<g id="nature-boat" transform="translate(1140 800)" stroke="#171717" stroke-width="6" fill="none"><path d="M0 0v-105M0-105q-110 25-92 94h92z" fill="#F4EFE5"/><path d="M10-5q80 12 130 0l-24 42H27z" fill="#171717"/><path d="M-25 50q70 22 150 0" stroke-width="4"/></g>
+<g id="foreground-grass" stroke="#171717" stroke-width="5" fill="none"><path d="M55 1080q-4-78-42-116m50 116q24-82 69-110m-30 110q3-65 53-90M1820 1080q-8-95-55-130m75 130q17-90 58-108m-15 108q20-70 65-90"/></g>
+<g id="nature-label-line" fill="none" stroke="#D7433B" stroke-width="8"><path d="M760 1040q150-30 285 0"/></g>
+</svg>

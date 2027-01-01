@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Smart world illustration</title><desc id="desc">Hand-drawn intelligent city with connected buildings, network nodes, elevated transit, drone and solar panel details.</desc><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EFE5"/><stop offset="1" stop-color="#EAE3D6"/></linearGradient>
+  <pattern id="papergrain" width="64" height="64" patternUnits="userSpaceOnUse">
+    <circle cx="7" cy="9" r="0.8" fill="#8C8275" opacity=".18"/><circle cx="38" cy="22" r=".65" fill="#8C8275" opacity=".14"/>
+    <circle cx="51" cy="52" r=".75" fill="#8C8275" opacity=".13"/><path d="M13 43l3-1M29 57l4-.8M55 8l2-.5" stroke="#8C8275" stroke-width=".7" opacity=".16"/>
+  </pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V9" stroke="#171717" stroke-width="1" opacity=".22"/></pattern>
+  <pattern id="redhatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V10" stroke="#D7433B" stroke-width="1" opacity=".34"/></pattern>
+  <filter id="softInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.1"/></filter>
+</defs><rect width="1920" height="1080" fill="#F4EFE5"/><rect width="1920" height="1080" fill="url(#papergrain)" opacity=".72"/>
+<g id="smart-sky"><rect width="1920" height="1080" fill="#F4EFE5"/><circle cx="1400" cy="250" r="185" fill="#2C8790" opacity=".2"/><circle cx="1400" cy="250" r="145" fill="none" stroke="#2C8790" stroke-width="5" stroke-dasharray="10 15"/><path d="M0 630q200-80 420-15t400-20q190-68 370 3t380-10q180-55 350 42v200H0Z" fill="#D9D7D1" stroke="#171717" stroke-width="5"/></g>
+<g id="smart-buildings" fill="#EAE5DC" stroke="#171717" stroke-width="6">
+<path d="M100 730V440h160v290M135 440V320h90v120M300 730V355h185v375M345 355V250h90v105M520 730V470h145v260M700 730V285h190v445M745 285V190h100v95M930 730V400h145v330M1100 730V235h175v495M1145 235V150h85v85M1300 730V345h170v385M1500 730V260h210v470M1560 260V155h88v105M1735 730V425h120v305"/>
+<path d="M130 500h25m40 0h25m-90 55h25m40 0h25M335 425h26m42 0h26m-94 58h26m42 0h26M740 360h25m45 0h25m-95 60h25m45 0h25M1130 315h25m40 0h25m-90 65h25m40 0h25M1540 345h25m40 0h25m-90 68h25m40 0h25" fill="none" stroke="#77746E" stroke-width="4"/>
+</g>
+<g id="smart-greenery" fill="none" stroke="#456A56" stroke-width="7"><path d="M305 354q30-78 65-48 24-65 60-25 38-20 50 23M710 286q24-65 56-44 27-52 58-18 32-18 45 19M1310 342q32-73 70-40 30-58 61-19 35-14 51 22M1510 257q28-61 58-37 24-48 54-17 29-12 40 18"/></g>
+<g id="smart-network" fill="none" stroke="#2C8790" stroke-width="5"><path d="M150 170q260-150 510 0t520 0 580 0"/><path d="M210 230q250-135 500 0t520 0 500 0" stroke-dasharray="12 12"/><path d="M350 170L530 350 750 170 990 350 1200 170 1450 350 1650 170" stroke-width="3" opacity=".8"/><g fill="#2C8790" stroke="none"><circle cx="350" cy="170" r="11"/><circle cx="530" cy="350" r="11"/><circle cx="750" cy="170" r="11"/><circle cx="990" cy="350" r="11"/><circle cx="1200" cy="170" r="11"/><circle cx="1450" cy="350" r="11"/><circle cx="1650" cy="170" r="11"/></g></g>
+<g id="smart-transit" fill="none" stroke="#171717" stroke-width="8"><path d="M0 835q450-170 900-45t1020-40"/><path d="M0 870q450-170 900-45t1020-40" stroke="#2C8790" stroke-width="11"/><path d="M350 790q25-80 80-80t80 80M1340 760q24-75 75-75t77 75" stroke-width="5"/></g>
+<g id="smart-drone" transform="translate(1030 395)" stroke="#171717" stroke-width="6" fill="#F4EFE5"><path d="M-65 0q60-50 130 0l-25 22h-80z"/><path d="M-125 -10h50m125 0h50M-25 -20v-15m50 15v-15"/><ellipse cx="-105" cy="-10" rx="40" ry="8" fill="none"/><ellipse cx="105" cy="-10" rx="40" ry="8" fill="none"/></g>
+<g id="smart-solar" stroke="#171717" stroke-width="5" fill="#D7E2DF"><path d="M1620 785l150-48 42 110-150 45z"/><path d="M1670 768l42 112m-8-127l43 113m-126-52l149-48m-125 87l149-48" stroke="#2C8790" stroke-width="3"/><path d="M1690 895l-20 45m90-71l20 45" fill="none"/></g>
+<g id="smart-power"><path d="M184 430q-30 90 30 150t0 120" fill="none" stroke="#2C8790" stroke-width="8"/><circle cx="214" cy="430" r="17" fill="#2C8790"/><circle cx="214" cy="700" r="17" fill="#2C8790"/></g>
+</svg>

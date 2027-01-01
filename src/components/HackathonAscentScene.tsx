@@ -6,17 +6,9 @@ import { CERTIFICATIONS, HACKATHONS } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Diagonal mountain bridge path shifted cleanly right of the left award plaques
+// Path tracing RIGHT along the etched arched stone bridge in ink-mountain-ascent.webp!
 const RUN_PATH =
-  'M 560 695 L 740 595 L 910 500 L 1060 408 L 1220 315 L 1290 272';
-
-const RUN_POINTS = [
-  { x: 650, y: 645 },
-  { x: 810, y: 556 },
-  { x: 965, y: 465 },
-  { x: 1125, y: 372 },
-  { x: 1265, y: 288 },
-];
+  'M 758 665 Q 880 568 1005 512 Q 1125 462 1205 385 Q 1265 322 1298 258';
 
 export function HackathonAscentScene() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -50,7 +42,7 @@ export function HackathonAscentScene() {
         scrollTrigger: {
           trigger: stageRef.current,
           start: 'top top',
-          end: '+=290%',
+          end: '+=270%',
           pin: true,
           scrub: 0.55,
           anticipatePin: 1,
@@ -84,149 +76,84 @@ export function HackathonAscentScene() {
   return (
     <section
       id="awards"
-      style={{ position: 'relative', backgroundColor: '#F4F3EF', overflow: 'hidden' }}
+      style={{ position: 'relative', backgroundColor: 'var(--evolution-paper)', overflow: 'hidden' }}
       aria-labelledby="awards-heading"
     >
-      {/* PINNED MONOCHROME INK MOUNTAIN ASCENT (homage to video 01:24–01:48!) */}
       <div
         ref={stageRef}
         style={{
           position: 'relative',
           minHeight: '100svh',
-          backgroundColor: '#F4F3EF',
+          backgroundColor: 'var(--evolution-paper)',
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
         }}
       >
+        {/* Full-bleed hand-etched monochrome mountain & arched stone bridge plate */}
+        <picture className="scene-picture">
+          <source media="(max-width: 768px)" srcSet="/images/ink-mountain-ascent-sm.webp" />
+          <img
+            src="/images/ink-mountain-ascent.webp"
+            alt="Monochrome woodblock etching of towering mountains and an arched stone bridge climbing toward a summit pavilion"
+          />
+        </picture>
+
+        {/* Animated Silhouette Traveler crossing the etched arched stone bridge */}
         <svg
-          viewBox="0 0 1440 840"
-          preserveAspectRatio="xMidYMax slice"
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
+          viewBox="0 0 1440 810"
+          preserveAspectRatio="xMidYMid slice"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 2 }}
           aria-hidden="true"
         >
           <defs>
-            <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#E84C3D" stopOpacity="0.92" />
-              <stop offset="45%" stopColor="#E84C3D" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#E84C3D" stopOpacity="0" />
+            <radialGradient id="vermilionAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#D7433B" stopOpacity="0.88" />
+              <stop offset="48%" stopColor="#D7433B" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#D7433B" stopOpacity="0" />
             </radialGradient>
-            <pattern id="peakHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
-              <line x1="0" y1="0" x2="0" y2="8" stroke="#18181A" strokeWidth="1.5" opacity="0.35" />
-            </pattern>
           </defs>
 
-          {/* Towering distant monochrome ink peak */}
-          <path
-            d="M420 790 L860 220 L980 285 L1145 100 L1440 430 L1440 790 Z"
-            fill="#DCDBD6"
-            stroke="#1A1A1C"
-            strokeWidth="2"
-          />
-          <path
-            d="M420 790 L860 220 L980 285 L1145 100 L1440 430 L1440 790 Z"
-            fill="url(#peakHatch)"
-          />
-          <path d="M1145 100 L1110 265 L1215 390" fill="none" stroke="#FFFFFF" strokeWidth="3.5" opacity="0.65" />
+          {/* Invisible exact bridge guide path */}
+          <path ref={trailRef} d={RUN_PATH} fill="none" stroke="#D7433B" strokeWidth="2" strokeDasharray="6 8" opacity="0.55" />
 
-          {/* Sweeping speed lines (video 01:24 atmosphere) */}
-          <g stroke="#18181A" strokeWidth="1.2" opacity="0.16">
-            <line x1="0" y1="210" x2="720" y2="210" />
-            <line x1="180" y1="305" x2="980" y2="305" />
-            <line x1="40" y1="420" x2="880" y2="420" />
-            <line x1="260" y1="530" x2="1120" y2="530" />
-          </g>
-
-          {/* Pine trees silhouettes along lower ridge */}
-          {[
-            { x: 140, y: 690, s: 1.0 },
-            { x: 205, y: 665, s: 0.78 },
-            { x: 1280, y: 640, s: 1.1 },
-            { x: 1350, y: 620, s: 0.9 },
-          ].map((t, i) => (
-            <polygon
-              key={i}
-              points={`${t.x},${t.y - 75 * t.s} ${t.x - 22 * t.s},${t.y} ${t.x + 22 * t.s},${t.y}`}
-              fill="#1E1E20"
-            />
-          ))}
-
-          {/* Diagonal Suspension Bridge & Cliff Path */}
-          <path d="M0 800 L560 695 L1290 272 L1440 272 L1440 840 L0 840 Z" fill="#18181A" />
-          <path ref={trailRef} d={RUN_PATH} fill="none" stroke="#FFFFFF" strokeWidth="4" strokeDasharray="10 8" />
-          {/* Bridge rail posts */}
-          {[590, 680, 770, 860, 950, 1040, 1130, 1220].map((bx, i) => {
-            const by = 678 - i * 52;
-            return <line key={bx} x1={bx} y1={by} x2={bx} y2={by - 28} stroke="#111111" strokeWidth="2.5" />;
-          })}
-
-          {/* Milestone Glow Dots along Bridge */}
-          {RUN_POINTS.map((pt, i) => (
-            <g key={i}>
-              <circle
-                cx={pt.x}
-                cy={pt.y}
-                r={i === activeIdx ? 12 : 6}
-                fill={i <= activeIdx ? '#E84C3D' : '#555'}
-                opacity={i === activeIdx ? 0.95 : 0.6}
-              />
-            </g>
-          ))}
-
-          {/* Summit Pedestal */}
-          <g transform="translate(1295, 272)">
-            <circle cx="0" cy="-65" r={reachedSummit ? 95 : 35} fill="url(#lanternGlow)" />
-          </g>
-
-          {/* Flocking Birds above summit */}
-          <g fill="none" stroke="#18181A" strokeWidth="1.8" strokeLinecap="round">
-            <path className="wing-flap" d="M620 175 Q628 167 636 175 Q644 167 652 175" />
-            <path className="wing-flap-slow" d="M668 158 Q674 152 680 158 Q686 152 692 158" />
-          </g>
-
-          {/* SILHOUETTE TRAVELER with fluttering coral scarf & glowing ember / trophy! */}
-          <g ref={runnerRef} transform="translate(120, 690)">
-            {/* Ambient glowing coral aura */}
-            <circle cx={reachedSummit ? 0 : 24} cy={reachedSummit ? -98 : -44} r={reachedSummit ? 64 : 42} fill="url(#lanternGlow)" />
-            {/* Fluttering coral scarf */}
-            <path d="M-4 -54 Q-28 -60 -46 -46 Q-30 -40 -6 -48 Z" fill="#E84C3D" />
-            {/* Body silhouette */}
-            <line x1="0" y1="-26" x2={reachedSummit ? -10 : -18} y2="0" stroke="#111111" strokeWidth="7" strokeLinecap="round" />
-            <line x1="0" y1="-26" x2={reachedSummit ? 10 : 18} y2="0" stroke="#111111" strokeWidth="7" strokeLinecap="round" />
-            <path d="M-10 -50 L10 -50 L12 -22 L-12 -22 Z" fill="#111111" />
-            {/* Head + traveler conical hat (classic silhouette!) */}
-            <circle cx="0" cy="-60" r="8" fill="#111111" />
-            <polygon points="-18,-62 0,-75 18,-62" fill="#111111" />
+          {/* Silhouette Traveler with fluttering vermilion scarf & glowing lantern / trophy */}
+          <g ref={runnerRef} transform="translate(758, 665)">
+            <circle cx={reachedSummit ? 0 : 22} cy={reachedSummit ? -92 : -40} r={reachedSummit ? 60 : 38} fill="url(#vermilionAura)" />
+            <path d="M-4 -48 Q-28 -54 -48 -42 Q-30 -35 -6 -43 Z" fill="#D7433B" />
+            <line x1="0" y1="-22" x2={reachedSummit ? -9 : -15} y2="0" stroke="#171717" strokeWidth="6" strokeLinecap="round" />
+            <line x1="0" y1="-22" x2={reachedSummit ? 9 : 15} y2="0" stroke="#171717" strokeWidth="6" strokeLinecap="round" />
+            <path d="M-8 -44 L8 -44 L10 -20 L-10 -20 Z" fill="#171717" />
+            <circle cx="0" cy="-54" r="7" fill="#171717" />
+            <polygon points="-16,-56 0,-68 16,-56" fill="#171717" />
 
             {reachedSummit ? (
-              /* Summit pose: raises glowing coral Trophy overhead! */
               <g>
-                <line x1="-8" y1="-48" x2="-14" y2="-82" stroke="#111111" strokeWidth="5.5" strokeLinecap="round" />
-                <line x1="8" y1="-48" x2="14" y2="-82" stroke="#111111" strokeWidth="5.5" strokeLinecap="round" />
-                <path d="M-15 -110 H15 L10 -86 H-10 Z" fill="#E84C3D" stroke="#111111" strokeWidth="2" />
-                <rect x="-4" y="-86" width="8" height="8" fill="#111111" />
-                <rect x="-10" y="-79" width="20" height="4" fill="#111111" />
+                <line x1="-7" y1="-42" x2="-12" y2="-74" stroke="#171717" strokeWidth="5" strokeLinecap="round" />
+                <line x1="7" y1="-42" x2="12" y2="-74" stroke="#171717" strokeWidth="5" strokeLinecap="round" />
+                <path d="M-13 -100 H13 L8 -78 H-8 Z" fill="#D7433B" stroke="#171717" strokeWidth="2" />
+                <rect x="-3.5" y="-78" width="7" height="8" fill="#171717" />
+                <rect x="-9" y="-71" width="18" height="4" fill="#171717" />
               </g>
             ) : (
-              /* Climbing pose: carries glowing coral ember lantern forward */
               <g>
-                <line x1="8" y1="-46" x2="26" y2="-40" stroke="#111111" strokeWidth="5.5" strokeLinecap="round" />
-                <circle cx="28" cy="-40" r="8" fill="#E84C3D" stroke="#FFFFFF" strokeWidth="2" />
+                <line x1="7" y1="-42" x2="24" y2="-36" stroke="#171717" strokeWidth="4.5" strokeLinecap="round" />
+                <circle cx="25" cy="-36" r="6.5" fill="#D7433B" stroke="#F4EFE5" strokeWidth="1.8" />
               </g>
             )}
           </g>
         </svg>
 
-        {/* Left-side Skewed Comic/Woodblock Award Plaque popping sharply per hackathon! */}
+        {/* Left-side Skewed Woodblock Award Plaques over spacious ivory left half */}
         <div className="container desktop-only" style={{ position: 'relative', zIndex: 3 }}>
-          <div style={{ maxWidth: '390px' }}>
+          <div style={{ maxWidth: '410px' }}>
             <p
               style={{
-                fontSize: '0.74rem',
+                fontSize: '0.72rem',
                 fontWeight: 700,
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
-                color: 'var(--coral)',
+                color: 'var(--evolution-crimson)',
                 marginBottom: '0.65rem',
               }}
             >
@@ -256,7 +183,6 @@ export function HackathonAscentScene() {
               </p>
             </div>
 
-            {/* Quick jump buttons */}
             <div style={{ marginTop: '1.6rem', display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
               {HACKATHONS.map((h, i) => (
                 <button
@@ -270,9 +196,9 @@ export function HackathonAscentScene() {
                     fontSize: '0.72rem',
                     fontWeight: 700,
                     padding: '0.32rem 0.65rem',
-                    border: '2px solid #111',
-                    background: i === activeIdx ? '#E84C3D' : '#FFFFFF',
-                    color: i === activeIdx ? '#FFFFFF' : '#111111',
+                    border: '2px solid #171717',
+                    background: i === activeIdx ? '#D7433B' : '#FFFFFF',
+                    color: i === activeIdx ? '#FFFFFF' : '#171717',
                   }}
                 >
                   0{i + 1}
@@ -303,19 +229,19 @@ export function HackathonAscentScene() {
         </div>
       </div>
 
-      {/* Expandable 12 Certifications Bar right beneath summit */}
+      {/* Expandable 12 Certifications Bar */}
       <div
         style={{
-          background: '#141414',
-          color: '#F7F5F0',
+          background: '#171717',
+          color: '#F4EFE5',
           paddingBlock: '2.75rem',
-          borderTop: '3px solid #E84C3D',
+          borderTop: '3px solid #D7433B',
         }}
       >
         <div className="container">
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-              <ShieldCheck size={22} color="#E84C3D" />
+              <ShieldCheck size={22} color="#D7433B" />
               <span className="font-display" style={{ fontSize: '1.5rem', fontWeight: 600 }}>
                 12 Certifications from the Original 3D Room
               </span>
@@ -325,12 +251,12 @@ export function HackathonAscentScene() {
               onClick={() => setShowCerts((v) => !v)}
               style={{
                 padding: '0.55rem 1.2rem',
-                border: '2px solid #F7F5F0',
+                border: '2px solid #F4EFE5',
                 fontSize: '0.8rem',
                 fontWeight: 700,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
-                background: showCerts ? '#E84C3D' : 'transparent',
+                background: showCerts ? '#D7433B' : 'transparent',
                 color: '#FFFFFF',
               }}
             >
@@ -345,14 +271,14 @@ export function HackathonAscentScene() {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))',
                 gap: '0.85rem 1.75rem',
-                borderTop: '1px solid rgba(255,255,255,0.14)',
+                borderTop: '1px solid rgba(244,239,229,0.16)',
                 paddingTop: '1.5rem',
               }}
             >
               {CERTIFICATIONS.map((c) => (
-                <div key={c.title} style={{ paddingBlock: '0.55rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+                <div key={c.title} style={{ paddingBlock: '0.55rem', borderBottom: '1px solid rgba(244,239,229,0.1)' }}>
                   <p style={{ fontWeight: 600, fontSize: '0.96rem' }}>{c.title}</p>
-                  <p style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#E84C3D' }}>
+                  <p style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#E9B2A9' }}>
                     {c.focus}
                   </p>
                 </div>

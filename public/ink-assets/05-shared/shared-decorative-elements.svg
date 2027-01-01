@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Shared illustrated design elements</title><desc id="desc">Reusable sun, ink circle, brush mark, cloud, birds and smart-network motifs.</desc><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EFE5"/><stop offset="1" stop-color="#EAE3D6"/></linearGradient>
+  <pattern id="papergrain" width="64" height="64" patternUnits="userSpaceOnUse">
+    <circle cx="7" cy="9" r="0.8" fill="#8C8275" opacity=".18"/><circle cx="38" cy="22" r=".65" fill="#8C8275" opacity=".14"/>
+    <circle cx="51" cy="52" r=".75" fill="#8C8275" opacity=".13"/><path d="M13 43l3-1M29 57l4-.8M55 8l2-.5" stroke="#8C8275" stroke-width=".7" opacity=".16"/>
+  </pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V9" stroke="#171717" stroke-width="1" opacity=".22"/></pattern>
+  <pattern id="redhatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V10" stroke="#D7433B" stroke-width="1" opacity=".34"/></pattern>
+  <filter id="softInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.1"/></filter>
+</defs><rect width="1920" height="1080" fill="url(#papergrain)" opacity=".72"/>
+<g id="vermilion-sun"><circle cx="230" cy="220" r="145" fill="#D7433B"/><path d="M95 195q70 10 136 0t132 0M105 245q72 10 145 0t110 0" fill="none" stroke="#F4EFE5" stroke-width="8" opacity=".55"/></g>
+<g id="ink-circle" transform="translate(650 220)" fill="none" stroke="#171717" stroke-width="18" stroke-linecap="round"><path d="M-115 5q-9-112 83-138 124-38 157 76 25 97-65 161-115 56-173-35"/><path d="M-102 20q0-78 60-112" stroke-width="6" opacity=".7"/></g>
+<g id="brush-mark" transform="translate(1000 170)"><path d="M-130 20q110-72 275-28-85 45-173 67-75 18-102-39z" fill="#171717"/><path d="M-90 60q95-36 180-19" fill="none" stroke="#D7433B" stroke-width="8"/></g>
+<g id="cloud-motif" transform="translate(1350 210)" fill="none" stroke="#171717" stroke-width="6"><path d="M-150 28q35-55 85-25 28-72 95-38 45-12 66 29 68-10 78 37-70 37-134 12-72 37-121-5-41 18-69-10z"/></g>
+<g id="birds-motif" transform="translate(1660 210)" fill="none" stroke="#171717" stroke-width="6"><path d="M-120 5q26-32 52 0 26-32 52 0M-20 52q23-27 46 0 23-27 46 0M72 -12q20-25 40 0 20-25 40 0"/></g>
+<g id="tech-node-motif" transform="translate(320 670)" fill="none" stroke="#2C8790" stroke-width="6"><circle cx="0" cy="0" r="26"/><circle cx="150" cy="-65" r="20"/><circle cx="285" cy="30" r="24"/><path d="M22-12L132-55M20 16l242 14M150-43l113 58"/><circle cx="0" cy="0" r="6" fill="#2C8790"/><circle cx="150" cy="-65" r="6" fill="#2C8790"/><circle cx="285" cy="30" r="6" fill="#2C8790"/></g>
+</svg>

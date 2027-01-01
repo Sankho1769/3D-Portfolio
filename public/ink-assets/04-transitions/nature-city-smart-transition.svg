@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Nature to city to smart transition</title><desc id="desc">Three-panel evolution from untouched nature to city and intelligent connected future.</desc><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EFE5"/><stop offset="1" stop-color="#EAE3D6"/></linearGradient>
+  <pattern id="papergrain" width="64" height="64" patternUnits="userSpaceOnUse">
+    <circle cx="7" cy="9" r="0.8" fill="#8C8275" opacity=".18"/><circle cx="38" cy="22" r=".65" fill="#8C8275" opacity=".14"/>
+    <circle cx="51" cy="52" r=".75" fill="#8C8275" opacity=".13"/><path d="M13 43l3-1M29 57l4-.8M55 8l2-.5" stroke="#8C8275" stroke-width=".7" opacity=".16"/>
+  </pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V9" stroke="#171717" stroke-width="1" opacity=".22"/></pattern>
+  <pattern id="redhatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V10" stroke="#D7433B" stroke-width="1" opacity=".34"/></pattern>
+  <filter id="softInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.1"/></filter>
+</defs><rect width="1920" height="1080" fill="#F4EFE5"/><rect width="1920" height="1080" fill="url(#papergrain)" opacity=".72"/>
+<rect width="1920" height="1080" fill="#F4EFE5"/>
+<g id="transition-panel-1"><rect x="0" y="0" width="640" height="1080" fill="#E9E4D9"/><circle cx="490" cy="225" r="125" fill="#D7433B"/><path d="M0 650L150 420 255 500 390 310 510 470 640 350V840H0Z" fill="#C9C4B9" stroke="#171717" stroke-width="6"/><path d="M0 770q180-100 320-20t320-10v340H0Z" fill="#B7B8AF" stroke="#171717" stroke-width="6"/><path d="M0 925q155-65 320 0t320 0" fill="none" stroke="#171717" stroke-width="5"/></g>
+<g id="transition-panel-2" transform="translate(640 0)"><rect width="640" height="1080" fill="#ECE5D8"/><circle cx="490" cy="225" r="125" fill="#D7433B" opacity=".78"/><path d="M0 650L130 480 260 520 410 390 520 465 640 380V840H0Z" fill="#C9C4B9" stroke="#171717" stroke-width="6"/><g fill="#E7E1D7" stroke="#171717" stroke-width="5"><path d="M85 690V510h72v180M180 690V440h96v250M310 690V355h110v335M445 690V470h78v220M550 690V400h70v290"/></g><path d="M0 810H640M0 840H640" stroke="#171717" stroke-width="5"/></g>
+<g id="transition-panel-3" transform="translate(1280 0)"><rect width="640" height="1080" fill="#E9E5DD"/><circle cx="490" cy="225" r="125" fill="#2C8790" opacity=".72"/><g fill="#E7E1D7" stroke="#171717" stroke-width="5"><path d="M30 700V435h85v265M130 700V320h110v380M260 700V390h95v310M375 700V270h120v430M510 700V365h100v335"/></g><path d="M0 820q140-75 280 0t360 0" fill="none" stroke="#2C8790" stroke-width="11"/><path d="M60 165q180-120 360 0t200 0M60 225q180-120 360 0t200 0" fill="none" stroke="#2C8790" stroke-width="4" stroke-dasharray="12 12"/></g>
+<g id="transition-arrows" stroke="#D7433B" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M575 540l80 0m-28-28l28 28-28 28M1215 540l80 0m-28-28l28 28-28 28"/></g>
+</svg>

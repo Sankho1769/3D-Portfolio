@@ -1,32 +1,42 @@
 /* ============================================================
-   Ink-on-Paper Editorial Design System
-   Inspired by classic woodblock / pen-and-ink storytelling
+   THE EVOLUTION — Uploaded Video-Illustration Theme Tokens
+   Exact palette & fonts from uploaded theme-tokens.css
    ============================================================ */
 
 :root {
-  --paper: #F7F5F0;
-  --paper-warm: #FBF6F1;
-  --paper-cream: #FCF7EE;
-  --paper-sky: #EEF3F6;
-  --paper-sage: #EDF3EE;
-  --ink: #121212;
-  --ink-soft: #2E2E30;
-  --ink-muted: #5A5A5E;
-  --ink-line: rgba(18, 18, 18, 0.14);
+  --evolution-paper: #F4EFE5;
+  --evolution-ink: #171717;
+  --evolution-stone: #77746E;
+  --evolution-crimson: #D7433B;
+  --evolution-pale-red: #E9B2A9;
+  --evolution-smart-teal: #2C8790;
+  --evolution-heading: "Playfair Display", Georgia, serif;
+  --evolution-body: "Inter", "Manrope", Arial, sans-serif;
 
-  --coral: #E84C3D;
-  --coral-deep: #C93A2E;
-  --coral-wash: rgba(232, 76, 61, 0.16);
-  --magenta: #FF1F8F;
-  --crimson: #8F1D2C;
-  --teal: #0F8A8C;
-  --amber: #D96B27;
-  --sage: #3D6B52;
-  --cobalt: #1F6FEB;
-  --dark-canvas: #111113;
+  /* Component aliases */
+  --paper: var(--evolution-paper);
+  --paper-warm: #F6F0E6;
+  --paper-cream: #F5EFE3;
+  --paper-sky: #EEF2F1;
+  --paper-sage: #EAECE5;
+  --ink: var(--evolution-ink);
+  --ink-soft: #2B2A28;
+  --ink-muted: #5C5953;
+  --ink-line: rgba(23, 23, 23, 0.14);
 
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --coral: var(--evolution-crimson);
+  --coral-deep: #B5312A;
+  --coral-wash: rgba(215, 67, 59, 0.16);
+  --magenta: #E62E6B;
+  --crimson: #A12D27;
+  --teal: var(--evolution-smart-teal);
+  --amber: #C9662B;
+  --sage: #385E4A;
+  --cobalt: var(--evolution-smart-teal);
+  --dark-canvas: #141313;
+
+  --font-display: var(--evolution-heading);
+  --font-ui: var(--evolution-body);
 
   --gutter: clamp(1.25rem, 4.5vw, 4rem);
   --container-max: 1320px;

@@ -1,0 +1,10 @@
+:root {
+  --evolution-paper: #F4EFE5;
+  --evolution-ink: #171717;
+  --evolution-stone: #77746E;
+  --evolution-crimson: #D7433B;
+  --evolution-pale-red: #E9B2A9;
+  --evolution-smart-teal: #2C8790;
+  --evolution-heading: "Playfair Display", Georgia, serif;
+  --evolution-body: "Inter", "Manrope", Arial, sans-serif;
+}
