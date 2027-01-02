@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SketchParticles } from './SketchParticles';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,6 +41,20 @@ export function SeaHeroScene() {
       tl.to(bgRef.current, { yPercent: 12, scale: 1.14, ease: 'none' }, 0)
         .to(birdsRef.current, { x: 240, y: -90, ease: 'none' }, 0)
         .to(titleRef.current, { y: -85, opacity: 0, ease: 'none' }, 0);
+
+      // Gentle pointer parallax on desktop hover devices
+      const section = sectionRef.current;
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const onMove = (e: MouseEvent) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 14;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 10;
+        gsap.to(birdsRef.current, { x: nx * 1.8, y: ny * 1.4, duration: 0.9, ease: 'power2.out', overwrite: 'auto' });
+        gsap.to(titleRef.current, { x: -nx * 0.45, duration: 0.9, ease: 'power2.out', overwrite: 'auto' });
+      };
+      if (canHover && section) {
+        section.addEventListener('mousemove', onMove);
+        return () => section.removeEventListener('mousemove', onMove);
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -66,11 +81,15 @@ export function SeaHeroScene() {
         <img
           ref={bgRef}
           src="/images/ink-nature-hero.webp"
+          className="hero-mobile-img"
           alt="Hand-etched woodblock ink illustration of mountains, gnarled tree, waterfall, sailboat, and vermilion rising sun on warm ivory paper"
           style={{ willChange: 'transform' }}
           fetchPriority="high"
         />
       </picture>
+
+      {/* Delicate drifting vermilion blossom petals */}
+      <SketchParticles variant="petals" count={18} />
 
       {/* Soft ivory halo tucked into upper sky so headline pops while sun & mountains stay rich */}
       <div
@@ -124,7 +143,7 @@ export function SeaHeroScene() {
             marginBottom: '0.75rem',
           }}
         >
-          Nature → City → Smart
+          Pencil · Charcoal · Ink
         </p>
         <h1
           className="font-display hero-ink-in"
@@ -137,7 +156,7 @@ export function SeaHeroScene() {
             textShadow: '0 2px 18px rgba(244, 239, 229, 0.9)',
           }}
         >
-          Shubham <span style={{ fontStyle: 'italic', fontWeight: 500, color: 'var(--evolution-crimson)' }}>Banerjee</span>
+          Aditiya <span style={{ fontStyle: 'italic', fontWeight: 500, color: 'var(--evolution-crimson)' }}>Samaddar</span>
         </h1>
         <p
           className="hero-ink-in"
@@ -149,7 +168,7 @@ export function SeaHeroScene() {
             textShadow: '0 1px 12px rgba(244, 239, 229, 0.95)',
           }}
         >
-          Full Stack &amp; 3D Web Developer
+          Sketch Artist &amp; Visual Storyteller
         </p>
       </div>
 
@@ -177,7 +196,7 @@ export function SeaHeroScene() {
             border: '1.5px solid #171717',
           }}
         >
-          ↓ Scroll to explore
+          ↓ Open the sketchbook
         </a>
       </div>
     </section>

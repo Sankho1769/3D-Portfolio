@@ -5,16 +5,17 @@ import { OWNER } from '../data/portfolio';
 interface InkNavProps {
   activeSection: string;
   isDarkBg: boolean;
+  scrollProgress: number;
 }
 
 const LINKS = [
-  { id: 'work', label: 'Work' },
-  { id: 'awards', label: 'Awards' },
+  { id: 'work', label: 'Gallery' },
+  { id: 'awards', label: 'Journey' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];
 
-export function InkNav({ activeSection, isDarkBg }: InkNavProps) {
+export function InkNav({ activeSection, isDarkBg, scrollProgress }: InkNavProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -32,6 +33,14 @@ export function InkNav({ activeSection, isDarkBg }: InkNavProps) {
 
   return (
     <>
+      {/* Continuous hand-ink vermilion scroll stroke along top edge */}
+      <div className="scroll-ink-track" aria-hidden="true">
+        <div
+          className="scroll-ink-fill"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
       <header className={`ink-nav ${isDarkBg ? 'is-dark' : 'is-light'}`} role="banner">
         <a
           href="#home"
@@ -42,7 +51,7 @@ export function InkNav({ activeSection, isDarkBg }: InkNavProps) {
           }}
           aria-label={`${OWNER.name} — Back to top`}
         >
-          {/* Ink brush monogram "SB" with vermilion sun dot (always legible over any art!) */}
+          {/* Ink brush monogram "AS" with vermilion sun dot (always legible over any art!) */}
           <svg width="42" height="32" viewBox="0 0 64 48" fill="none" aria-hidden="true">
             <circle cx="44" cy="14" r="9" fill="#D7433B" />
             <text
@@ -55,7 +64,7 @@ export function InkNav({ activeSection, isDarkBg }: InkNavProps) {
               letterSpacing="-2"
               fill={isDarkBg ? '#F8F8F8' : '#171717'}
             >
-              SB
+              AS
             </text>
           </svg>
         </a>
@@ -81,12 +90,12 @@ export function InkNav({ activeSection, isDarkBg }: InkNavProps) {
 
         <button
           type="button"
-          className="ink-burger"
+          className="ink-burger ink-nav-brand-chip"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </header>
 
@@ -130,7 +139,7 @@ export function InkNav({ activeSection, isDarkBg }: InkNavProps) {
             href={OWNER.legacyRoomUrl}
             style={{ marginTop: '2rem', fontSize: '0.88rem', fontWeight: 600, color: 'var(--coral)' }}
           >
-            Enter Original 3D Room ↗
+            Enter 3D Gallery Room ↗
           </a>
         </div>
       )}

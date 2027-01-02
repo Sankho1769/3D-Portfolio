@@ -61,22 +61,22 @@ export function ProjectNoteModal({ item, onClose }: ProjectNoteModalProps) {
         {item.kind === 'flagship' ? (
           <>
             <p style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--coral)', marginBottom: '0.4rem' }}>
-              Project Notes · {item.data.subtitle}
+              Series Notes · {item.data.subtitle}
             </p>
             <h2 id="project-note-title" className="font-display" style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.8rem)', fontWeight: 700, marginBottom: '1.25rem' }}>
               {item.data.title}
             </h2>
             <div style={{ display: 'grid', gap: '1.1rem', marginBottom: '1.6rem' }}>
               <div>
-                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555' }}>Problem</h3>
+                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555' }}>Inspiration</h3>
                 <p style={{ color: 'var(--ink-soft)', marginTop: '0.2rem' }}>{item.data.problem}</p>
               </div>
               <div>
-                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555' }}>Approach</h3>
+                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555' }}>Technique</h3>
                 <p style={{ color: 'var(--ink-soft)', marginTop: '0.2rem' }}>{item.data.approach}</p>
               </div>
               <div>
-                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555' }}>Delivered</h3>
+                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#555' }}>The Piece</h3>
                 <p style={{ color: 'var(--ink-soft)', marginTop: '0.2rem' }}>{item.data.delivered}</p>
               </div>
               <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', padding: '0.75rem 1rem', background: 'rgba(18,18,18,0.05)', borderLeft: '3px solid var(--coral)' }}>
@@ -94,7 +94,7 @@ export function ProjectNoteModal({ item, onClose }: ProjectNoteModalProps) {
         ) : (
           <>
             <p style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--coral)', marginBottom: '0.4rem' }}>
-              Archive Build · {item.data.category}
+              Gallery Study · {item.data.category}
             </p>
             <h2 id="project-note-title" className="font-display" style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', fontWeight: 700, marginBottom: '1rem' }}>
               {item.data.title}
@@ -120,7 +120,7 @@ export function ProjectNoteModal({ item, onClose }: ProjectNoteModalProps) {
               border: '2px solid #111',
             }}
           >
-            View in 3D Room <ArrowUpRight size={15} />
+            3D Gallery Room <ArrowUpRight size={15} />
           </a>
           <button type="button" className="ink-link" onClick={onClose}>
             Close

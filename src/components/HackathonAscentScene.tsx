@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ShieldCheck, Trophy } from 'lucide-react';
 import { CERTIFICATIONS, HACKATHONS } from '../data/portfolio';
+import { SketchParticles } from './SketchParticles';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,6 +91,8 @@ export function HackathonAscentScene() {
           overflow: 'hidden',
         }}
       >
+        <SketchParticles variant="embers" count={14} />
+
         {/* Full-bleed hand-etched monochrome mountain & arched stone bridge plate */}
         <picture className="scene-picture">
           <source media="(max-width: 768px)" srcSet="/images/ink-mountain-ascent-sm.webp" />
@@ -178,7 +181,7 @@ export function HackathonAscentScene() {
                 marginBottom: '0.65rem',
               }}
             >
-              Hackathons &amp; Recognition · {activeIdx + 1} / {HACKATHONS.length}
+              Sketching Process · {activeIdx + 1} / {HACKATHONS.length}
             </p>
             <h2
               id="awards-heading"
@@ -190,7 +193,7 @@ export function HackathonAscentScene() {
 
             <div key={current.id} className="award-plaque plaque-snap">
               <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#555' }}>
-                Hackathon Milestone 0{activeIdx + 1}
+                Drawing Stage 0{activeIdx + 1}
               </p>
               <h3 className="font-display" style={{ fontSize: '1.85rem', fontWeight: 800, lineHeight: 1.1, marginTop: '0.2rem' }}>
                 {current.title}
@@ -229,9 +232,12 @@ export function HackathonAscentScene() {
           </div>
         </div>
 
-        {/* Mobile stacked plaques */}
+        {/* Mobile & small-tablet stacked plaques with etched mountain art preview */}
         <div className="container mobile-only" style={{ position: 'relative', zIndex: 3, paddingBlock: '5rem' }}>
-          <h2 className="font-display" style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1.5rem' }}>
+          <div className="mobile-art-strip">
+            <img src="/images/ink-mountain-ascent-sm.webp" alt="Ink etching of mountain peaks and stone arched bridge" loading="lazy" />
+          </div>
+          <h2 className="font-display" style={{ fontSize: '2.35rem', fontWeight: 700, marginBottom: '1.25rem' }}>
             The <span className="italic-coral">ascent.</span>
           </h2>
           <div style={{ display: 'grid', gap: '1.25rem' }}>
@@ -250,7 +256,7 @@ export function HackathonAscentScene() {
         </div>
       </div>
 
-      {/* Expandable 12 Certifications Bar */}
+      {/* Expandable 12 Mediums & Studio Tools Bar */}
       <div
         style={{
           background: '#171717',
@@ -264,7 +270,7 @@ export function HackathonAscentScene() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
               <ShieldCheck size={22} color="#D7433B" />
               <span className="font-display" style={{ fontSize: '1.5rem', fontWeight: 600 }}>
-                12 Certifications from the Original 3D Room
+                12 Sketching Tools &amp; Techniques
               </span>
             </div>
             <button
@@ -281,7 +287,7 @@ export function HackathonAscentScene() {
                 color: '#FFFFFF',
               }}
             >
-              {showCerts ? 'Hide Certifications' : 'Show All 12 Certifications'}
+              {showCerts ? 'Hide Tools' : 'Explore All 12 Tools'}
             </button>
           </div>
 

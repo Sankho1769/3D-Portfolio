@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, Copy, Trash2, X } from 'lucide-react';
 import { OWNER } from '../data/portfolio';
+import { SketchParticles } from './SketchParticles';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -76,10 +77,13 @@ export function SeaContactFinale() {
         <img
           ref={bgRef}
           src="/images/ink-nature-hero.webp"
+          className="hero-mobile-img"
           alt="Serene woodblock mountains, sailboat, waterfall, and vermilion sun at dusk"
           style={{ willChange: 'transform' }}
         />
       </picture>
+
+      <SketchParticles variant="petals" count={16} />
 
       {/* Soft paper scrim keeping centered contact call-to-action razor crisp */}
       <div
@@ -115,7 +119,20 @@ export function SeaContactFinale() {
           Get in <span className="italic-coral">touch.</span>
         </h2>
 
-        <div style={{ marginTop: '1.1rem', display: 'inline-flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <p
+          style={{
+            marginTop: '0.9rem',
+            fontSize: '1.05rem',
+            color: 'var(--ink-soft)',
+            maxWidth: '48ch',
+            marginInline: 'auto',
+          }}
+        >
+          Open for custom pencil &amp; charcoal portraits, architectural sketches, original sheets,
+          and creative commissions.
+        </p>
+
+        <div style={{ marginTop: '1.3rem', display: 'inline-flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap', justifyContent: 'center' }}>
           <a
             href={`mailto:${OWNER.email}`}
             style={{
@@ -161,13 +178,13 @@ export function SeaContactFinale() {
             fontWeight: 700,
           }}
         >
-          <a href={OWNER.githubUrl} target="_blank" rel="noreferrer" className="ink-link">GitHub</a>
-          <a href={OWNER.repoUrl} target="_blank" rel="noreferrer" className="ink-link">Source Repo</a>
+          <a href="#work" className="ink-link">Gallery</a>
+          <a href="#awards" className="ink-link">Journey</a>
           <a href={OWNER.legacyRoomUrl} className="ink-link" style={{ color: 'var(--evolution-crimson)' }}>
-            Original 3D Room ↗
+            3D Gallery Room ↗
           </a>
           <button type="button" onClick={() => setShowBin(true)} className="ink-link">
-            <Trash2 size={13} /> Negativity Bin
+            <Trash2 size={13} /> Studio Margin
           </button>
         </div>
       </div>
@@ -184,7 +201,7 @@ export function SeaContactFinale() {
           background: 'rgba(244, 239, 229, 0.8)',
         }}
       >
-        © {new Date().getFullYear()} {OWNER.name} ({OWNER.handle}) · Nature → City → Smart
+        © {new Date().getFullYear()} {OWNER.name} · Sketch Artist · {OWNER.tagline}
       </footer>
 
       {showBin && (
@@ -207,14 +224,13 @@ export function SeaContactFinale() {
             </button>
             <Trash2 size={32} color="#D7433B" style={{ margin: '0 auto 0.85rem' }} />
             <h3 className="font-display" style={{ fontSize: '1.9rem', marginBottom: '0.65rem' }}>
-              The Negativity Bin
+              The Sketchbook Margin
             </h3>
             <p style={{ color: 'var(--ink-soft)', lineHeight: 1.65 }}>
-              Here lies Impostor Syndrome, countless syntax errors, procrastination, and rejections.
+              Here live broken pencil leads, smudged graphite, half-erased drafts, and creative doubts.
               <br />
               <br />
-              Carried over from the original 3D Portfolio Room — they stay securely in this bin so
-              we can focus on building great things.
+              Set aside safely so the next blank sheet stays open and fearless.
             </p>
           </div>
         </div>

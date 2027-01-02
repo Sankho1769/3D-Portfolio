@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from '../data/portfolio';
+import { SketchParticles } from './SketchParticles';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,6 +37,16 @@ export function FlagshipLearning({ onOpen }: { onOpen: (p: FlagshipProject) => v
         .fromTo(copyRef.current, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4 }, 0.14);
     });
 
+    mm.add('(max-width: 820px)', () => {
+      gsap.from(copyRef.current, {
+        y: 30,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: stageRef.current, start: 'top 74%', once: true },
+      });
+    });
+
     return () => mm.revert();
   }, []);
 
@@ -43,10 +54,11 @@ export function FlagshipLearning({ onOpen }: { onOpen: (p: FlagshipProject) => v
     <section
       id="learning"
       style={{ position: 'relative', backgroundColor: 'var(--evolution-paper)', color: 'var(--ink)', overflow: 'hidden' }}
-      aria-label="Flagship Project: Gamified Learning Platform"
+      aria-label="Featured Series: Architectures of Wonder"
     >
       <div
         ref={stageRef}
+        className="mobile-bottom-align"
         style={{
           position: 'relative',
           minHeight: '100svh',
@@ -67,7 +79,10 @@ export function FlagshipLearning({ onOpen }: { onOpen: (p: FlagshipProject) => v
           />
         </picture>
 
+        <SketchParticles variant="graphite" count={18} />
+
         <div
+          className="mobile-scrim-light"
           aria-hidden="true"
           style={{
             position: 'absolute',
@@ -113,7 +128,7 @@ export function FlagshipLearning({ onOpen }: { onOpen: (p: FlagshipProject) => v
                 marginBottom: '0.65rem',
               }}
             >
-              Featured Work · 03
+              Featured Series · 04
             </p>
             <h2
               className="font-display"
@@ -124,14 +139,14 @@ export function FlagshipLearning({ onOpen }: { onOpen: (p: FlagshipProject) => v
                 color: '#171717',
               }}
             >
-              Gamified Learning <span className="italic-coral">Platform</span>
+              Architectures of <span className="italic-coral">Wonder</span>
             </h2>
             <p style={{ marginTop: '1.1rem', fontSize: '1.04rem', color: 'var(--ink-soft)' }}>
               {PROJECT.originalDescription}
             </p>
             <p style={{ marginTop: '0.75rem', fontSize: '0.92rem', color: 'var(--ink-muted)' }}>
-              Every module unfolds like a rising spiral atrium — pairing quests, rewards, and
-              visible milestone progression.
+              Concentric wooden balconies winding skyward beneath an inked dome — a quiet study
+              in perspective, light, and imagination.
             </p>
             <div style={{ marginTop: '1.8rem', display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
               <button
@@ -140,10 +155,10 @@ export function FlagshipLearning({ onOpen }: { onOpen: (p: FlagshipProject) => v
                 style={{ color: 'var(--evolution-crimson)' }}
                 onClick={() => onOpen(PROJECT)}
               >
-                Project notes
+                Series notes
               </button>
               <a href="#archive" className="ink-link">
-                Explore archive trail ↓
+                Browse all studies ↓
               </a>
             </div>
           </div>

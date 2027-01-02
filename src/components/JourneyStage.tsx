@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { OWNER } from '../data/portfolio';
+import { SketchParticles } from './SketchParticles';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,6 +65,21 @@ export function JourneyStage() {
           { opacity: 0.9, rotation: 110, transformOrigin: '985px 385px', duration: 0.42, ease: 'none' },
           0.56,
         );
+    });
+
+    mm.add('(max-width: 820px)', () => {
+      gsap.from('.journey-mobile-reveal', {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: stageRef.current,
+          start: 'top 76%',
+          once: true,
+        },
+      });
     });
 
     return () => mm.revert();
@@ -134,8 +150,12 @@ export function JourneyStage() {
           </g>
         </svg>
 
+        {/* Delicate floating graphite motes */}
+        <SketchParticles variant="graphite" count={20} />
+
         {/* Feathered left paper scrim so copy reads cleanly without a hard seam */}
         <div
+          className="mobile-scrim-light"
           aria-hidden="true"
           style={{
             position: 'absolute',
@@ -153,19 +173,19 @@ export function JourneyStage() {
             {/* Beat 1 */}
             <div ref={beat1Ref} style={{ position: 'absolute', inset: 0 }}>
               <p style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--evolution-crimson)', marginBottom: '0.6rem' }}>
-                01 · Nature → City
+                01 · About the Sketch Artist
               </p>
               <h2 className="font-display" style={{ fontSize: 'clamp(2.5rem, 4.4vw, 3.8rem)', fontWeight: 700, lineHeight: 1.05 }}>
-                Built to <span className="italic-coral">last.</span>
+                Every line <span className="italic-coral">speaks.</span>
               </h2>
               <p style={{ marginTop: '1rem', fontSize: '1.05rem', color: 'var(--ink-soft)', maxWidth: '38ch' }}>
-                I&apos;m <strong>{OWNER.name}</strong> ({OWNER.handle}) — I design and engineer
-                full-stack web apps, mobile products, cloud systems, and interactive 3D worlds.
+                <strong>{OWNER.name}</strong> is a sketch artist turning quiet observations into
+                expressive graphite, charcoal, and fine-line ink drawings.
               </p>
               <div style={{ marginTop: '1.6rem', display: 'flex', flexWrap: 'wrap', gap: '1.4rem' }}>
-                <a href="#work" className="ink-link">See my work</a>
-                <a href={OWNER.legacyRoomUrl} className="ink-link" style={{ color: 'var(--evolution-crimson)' }}>
-                  Enter 3D Room <ArrowUpRight size={14} />
+                <a href="#work" className="ink-link">Browse sketches</a>
+                <a href="#contact" className="ink-link" style={{ color: 'var(--evolution-crimson)' }}>
+                  Custom sketch commissions <ArrowUpRight size={14} />
                 </a>
               </div>
             </div>
@@ -173,61 +193,78 @@ export function JourneyStage() {
             {/* Beat 2 */}
             <div ref={beat2Ref} style={{ position: 'absolute', inset: 0, opacity: 0 }}>
               <p style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--evolution-crimson)', marginBottom: '0.6rem' }}>
-                02 · Capabilities
+                02 · Sketching Styles
               </p>
               <h2 className="font-display" style={{ fontSize: 'clamp(2.5rem, 4.4vw, 3.8rem)', fontWeight: 700, lineHeight: 1.05 }}>
-                What I <span className="italic-coral">build.</span>
+                What I <span className="italic-coral">sketch.</span>
               </h2>
               <p style={{ marginTop: '0.9rem', fontSize: '1.08rem', fontWeight: 600, color: 'var(--ink)' }}>
-                Frontend · UI/UX · Backend · Cloud · Mobile · 3D
+                Pencil · Charcoal · Fine-Liner Ink · Botanical · Architecture
               </p>
               <p style={{ marginTop: '0.6rem', fontSize: '0.96rem', color: 'var(--ink-muted)' }}>
-                Twelve core disciplines spanning responsive web architecture, APIs, databases,
-                security, Web3, and interactive WebGL experiences.
+                From delicate botanical contours and architectural perspective to dramatic charcoal
+                nocturnes drawn on textured paper.
               </p>
               <div style={{ marginTop: '1.4rem' }}>
-                <a href="#awards" className="ink-link">View hackathons &amp; certs</a>
+                <a href="#awards" className="ink-link">See my process</a>
               </div>
             </div>
 
             {/* Beat 3 */}
             <div ref={beat3Ref} style={{ position: 'absolute', inset: 0, opacity: 0 }}>
               <p style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--evolution-smart-teal)', marginBottom: '0.6rem' }}>
-                03 · City → Smart
+                03 · Sketchbook Process
               </p>
               <h2 className="font-display" style={{ fontSize: 'clamp(2.5rem, 4.4vw, 3.8rem)', fontWeight: 700, lineHeight: 1.05 }}>
-                How I <span style={{ fontStyle: 'italic', color: 'var(--evolution-smart-teal)' }}>connect.</span>
+                From rough <span style={{ fontStyle: 'italic', color: 'var(--evolution-smart-teal)' }}>to finished.</span>
               </h2>
               <p style={{ marginTop: '1rem', fontSize: '1.04rem', color: 'var(--ink-soft)', maxWidth: '38ch' }}>
-                Every system starts from a real problem — planned cleanly, built with discipline,
-                and refined continuously as needs evolve.
+                Every sheet begins with faint HB construction marks — layered patiently with
+                hatching, value shading, and crisp final ink contours.
               </p>
               <p style={{ marginTop: '0.75rem', fontSize: '0.92rem', color: 'var(--ink-muted)' }}>
-                React, Node.js, Python, Go, SQL/NoSQL, Cloud &amp; DevOps, React Native, Three.js.
+                2H–8B graphite, vine charcoal, fine liners, kneaded erasers, heavyweight paper.
               </p>
               <div style={{ marginTop: '1.4rem' }}>
                 <a href="#work" className="ink-link" style={{ color: 'var(--evolution-smart-teal)' }}>
-                  Explore featured work
+                  View featured sketches
                 </a>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Mobile stacked summary */}
-        <div className="container mobile-only" style={{ position: 'relative', zIndex: 4, paddingBlock: '5rem' }}>
-          <h2 className="font-display" style={{ fontSize: '2.4rem', fontWeight: 700 }}>
-            Built to <span className="italic-coral">last.</span>
-          </h2>
-          <p style={{ marginTop: '0.9rem', color: 'var(--ink-soft)' }}>
-            I&apos;m <strong>{OWNER.name}</strong> ({OWNER.handle}) — full-stack web apps, mobile
-            products, cloud systems, and interactive 3D worlds.
+        {/* Mobile & Small Tablet stacked summary with all 3 animated beats */}
+        <div className="container mobile-only" style={{ position: 'relative', zIndex: 4, paddingBlock: '5.5rem 4rem' }}>
+          <div className="mobile-art-strip journey-mobile-reveal">
+            <img src="/images/ink-city-world-sm.webp" alt="Ink sketch of riverside city and arched bridge" loading="lazy" />
+          </div>
+          <p className="journey-mobile-reveal" style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--evolution-crimson)', marginBottom: '0.45rem' }}>
+            01 · About the Sketch Artist
           </p>
-          <div style={{ marginTop: '1.25rem', display: 'flex', gap: '1.2rem', flexWrap: 'wrap' }}>
-            <a href="#work" className="ink-link">See my work</a>
-            <a href={OWNER.legacyRoomUrl} className="ink-link" style={{ color: 'var(--evolution-crimson)' }}>
-              Enter 3D Room ↗
+          <h2 className="font-display journey-mobile-reveal" style={{ fontSize: '2.3rem', fontWeight: 700, lineHeight: 1.06 }}>
+            Every line <span className="italic-coral">speaks.</span>
+          </h2>
+          <p className="journey-mobile-reveal" style={{ marginTop: '0.8rem', color: 'var(--ink-soft)' }}>
+            <strong>{OWNER.name}</strong> is a sketch artist crafting graphite, charcoal, and
+            fine-line ink studies on textured paper.
+          </p>
+          <div className="journey-mobile-reveal" style={{ marginTop: '1.25rem', display: 'flex', gap: '1.2rem', flexWrap: 'wrap' }}>
+            <a href="#work" className="ink-link">Browse sketches</a>
+            <a href="#contact" className="ink-link" style={{ color: 'var(--evolution-crimson)' }}>
+              Commissions ↗
             </a>
+          </div>
+          <div className="journey-mobile-reveal" style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1.5px solid rgba(23,23,23,0.14)' }}>
+            <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--evolution-smart-teal)', marginBottom: '0.4rem' }}>
+              02–03 · Process &amp; Tools
+            </p>
+            <p style={{ fontWeight: 600, fontSize: '0.96rem', color: '#171717' }}>
+              Pencil · Charcoal · Fine-Liner Ink · Botanical · Architecture
+            </p>
+            <p style={{ marginTop: '0.45rem', fontSize: '0.92rem', color: 'var(--ink-muted)' }}>
+              From faint HB guides to layered hatching, value shading, and crisp final ink contours.
+            </p>
           </div>
         </div>
       </div>

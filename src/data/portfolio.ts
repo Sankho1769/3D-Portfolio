@@ -1,8 +1,8 @@
 /* ============================================================
-   Authentic Content extracted directly from the existing
-   repository: https://github.com/Sankho1769/3D-Portfolio.git
-   (commit e1308af — index.html)
-   No invented clients, metrics, testimonials, or fake URLs.
+   Sketch Artist Portfolio — Aditiya Samaddar
+   Focused on pencil, charcoal, graphite, and fine-line ink
+   sketching. Swap in real sketch scans, sizes, and contact
+   info directly here whenever ready.
    ============================================================ */
 
 export interface FlagshipProject {
@@ -32,24 +32,6 @@ export interface ArchiveProject {
   accent: string;
 }
 
-export interface ServicePillar {
-  id: string;
-  index: string;
-  title: string;
-  problem: string;
-  solution: string;
-  deliverable: string;
-  whyItMatters: string;
-  domains: string[];
-}
-
-export interface ProcessStage {
-  step: string;
-  title: string;
-  summary: string;
-  world: 'nature' | 'city' | 'smart';
-}
-
 export interface HackathonItem {
   id: string;
   title: string;
@@ -64,397 +46,256 @@ export interface CertItem {
 }
 
 export const OWNER = {
-  name: 'Shubham Banerjee',
-  handle: 'Sankho1769',
+  name: 'Aditiya Samaddar',
+  handle: 'aditiya.samaddar',
   email: 'banerjeeshubham00@gmail.com',
   githubUrl: 'https://github.com/Sankho1769',
   repoUrl: 'https://github.com/Sankho1769/3D-Portfolio',
   legacyRoomUrl: '/portfolio-room.html',
-  brand: 'THE EVOLUTION',
-  tagline: 'Nature → City → Smart',
+  brand: 'ADITIYA SAMADDAR',
+  tagline: 'Pencil · Charcoal · Ink',
 };
 
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'medical-app',
-    index: '01',
-    title: 'Medical Application',
-    subtitle: 'Health Tracking & Telemedicine Platform',
+    index: '02',
+    title: 'Botanical & Structure',
+    subtitle: 'Fine-Liner & Graphite Sketch',
     world: 'nature',
-    accent: '#00AFC0',
-    image: '/images/work-medical.webp',
+    accent: '#2C8790',
+    image: '/images/ink-medical-pavilion.webp',
     imageAlt:
-      'Serene biophilic health pavilion crafted from timber, stone, and glass overlooking misty water at dawn',
+      'Fine-line ink and pencil sketch of an arched timber pavilion above still water framed by delicate blossoms',
     problem:
-      'Patients and doctors often navigate fragmented tools for ongoing health tracking and remote consultations, making continuity of care unnecessarily difficult.',
+      'Balancing delicate organic petals against crisp straight timber geometry on a single sketchbook sheet.',
     approach:
-      'Designed around calm, accessible workflows that bring patient tracking and telemedicine communication into one coherent experience.',
+      'Light HB construction lines refined with fine-liner ink hatching, feathered graphite shading, and open cream paper.',
     delivered:
-      'A comprehensive health tracking and telemedicine platform concept bridging patients directly with doctors.',
+      'A calm architectural-and-botanical sketch study capturing proportion, stillness, and light.',
     outcome:
-      'Featured as a centerpiece holographic exhibit in the original interactive 3D Portfolio Room. Live deployment URL is not yet published in the source repository.',
+      'Featured sketch slot. Ready to pair with high-resolution scan, paper GSM, pencil grades, and dimensions.',
     originalDescription:
-      'A comprehensive health tracking and telemedicine platform bridging patients with doctors.',
-    capabilities: ['Frontend Development', 'Backend Systems', 'UI/UX Design', 'Database Architecture'],
+      'Timber pavilions, still water, and fragile blossoms sketched by hand — capturing calm harmony between architecture and nature.',
+    capabilities: ['Fine-Liner Sketch', 'Graphite Shading', 'Botanical Study', 'Negative Space'],
     originalNote:
-      'Original source repository contains a placeholder prototype link; no unverified usage statistics are claimed.',
+      'Curated sketch series slot for Aditiya Samaddar — update with original sketch scans, dimensions, and commission availability.',
   },
   {
     id: 'gamified-learning',
-    index: '02',
-    title: 'Gamified Learning Platform',
-    subtitle: 'Interactive Education & Quests',
+    index: '04',
+    title: 'Architectures of Wonder',
+    subtitle: 'Perspective & Pencil Study',
     world: 'city',
-    accent: '#D49A5A',
-    image: '/images/work-learning.webp',
+    accent: '#D7433B',
+    image: '/images/ink-learning-library.webp',
     imageAlt:
-      'Sunlit open-air terraced architectural atrium with curved timber walkways ascending around an indoor courtyard tree',
+      'Detailed pencil and ink perspective sketch of a spiraling library atrium around a giant central tree',
     problem:
-      'Conventional online learning frequently struggles with learner motivation and sustained engagement beyond initial sign-up.',
+      'Pulling the viewer upward through sweeping curved balconies while keeping every contour light and breathable.',
     approach:
-      'Structured learning as an ascending progression system — combining quests, immediate feedback, rewards, and visible milestones.',
+      'Constructed with multi-point perspective guides, crisp ink outlines, and layered pencil cross-hatching around a central tree.',
     delivered:
-      'An interactive educational platform featuring leaderboards, rewards, and engaging quest-driven progression.',
+      'An expansive interior perspective sketch celebrating patience, scale, and imagination.',
     outcome:
-      'Presented as a primary centerpiece project in the original interactive 3D Portfolio Room. Verified external metrics are pending a public launch.',
+      'Featured sketch slot. Ready to pair with final artwork photography and framing details.',
     originalDescription:
-      'An interactive educational platform featuring leaderboards, rewards, and engaging quests.',
-    capabilities: ['Frontend Development', 'UI/UX Design', 'System Design', 'Performance Optimization'],
+      'Sweeping spiral interiors, sunlit domes, and living trees sketched from vanishing points to invite slow wandering.',
+    capabilities: ['Perspective Drawing', 'Cross-Hatching', 'Light & Depth', 'Pencil Values'],
     originalNote:
-      'Original source repository contains a placeholder prototype link; no unverified learner numbers are claimed.',
+      'Curated sketch series slot for Aditiya Samaddar — update with original sketch scans, dimensions, and commission availability.',
   },
   {
     id: 'women-safety',
-    index: '03',
-    title: 'Women Safety App',
-    subtitle: 'Real-Time SOS & Location Alert System',
+    index: '01',
+    title: 'Charcoal Nocturnes',
+    subtitle: 'Charcoal & White-Ink Night Sketches',
     world: 'smart',
-    accent: '#76DCE5',
-    image: '/images/work-safety.webp',
+    accent: '#E62E6B',
+    image: '/images/ink-safety-night.webp',
     imageAlt:
-      'Illuminated twilight riverside urban promenade with glowing protective cyan and amber beacon lights along a calm walkway',
+      'High-contrast charcoal night sketch of a riverside walkway and bridge illuminated by glowing magenta accents',
     problem:
-      'In urgent personal safety situations, multi-step apps add dangerous friction when fast alerts and accurate location sharing matter most.',
+      'Holding mood, quiet reflection, and depth inside deep velvety charcoal shadow.',
     approach:
-      'Prioritized clarity, speed, and dependable real-time awareness — keeping emergency triggers effortless and location updates immediate.',
+      'Dark charcoal ground lifted with fine white contour lines, subtle blending, and solitary glowing light accents.',
     delivered:
-      'A real-time SOS, location tracking, and emergency alert application focused on personal safety.',
+      'A dramatic night-sketch series exploring quiet pathways, bridges, and nocturnal warmth.',
     outcome:
-      'Showcased as a flagship centerpiece in the original interactive 3D Portfolio Room. Public store link and live telemetry metrics are not yet listed.',
+      'Featured sketch slot. Ready to pair with original artwork photography, size, and collector notes.',
     originalDescription:
-      'A real-time SOS, location tracking, and emergency alert application for personal safety.',
-    capabilities: ['Mobile Development', 'Backend Systems', 'Cyber Security', 'Cloud & DevOps'],
+      'High-contrast charcoal night sketches exploring reflections, quiet walkways, and solitary light against deep shadow.',
+    capabilities: ['Charcoal Sketching', 'Chiaroscuro', 'Night Values', 'Highlight Accents'],
     originalNote:
-      'Original source repository contains a placeholder prototype link; no unverified user counts are claimed.',
+      'Curated sketch series slot for Aditiya Samaddar — update with original sketch scans, dimensions, and commission availability.',
   },
 ];
 
 export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
-    id: 'ecommerce-replatform',
+    id: 'morning-ridge',
     index: '01',
-    title: 'E-Commerce Replatform',
+    title: 'Morning Mist Over Pine',
+    category: 'Landscape',
+    description:
+      'Soft graphite strokes tracing mountain ridges receding quietly into pale sketchbook paper.',
+    accent: '#385E4A',
+  },
+  {
+    id: 'bridge-reflection',
+    index: '02',
+    title: 'Arches at Dusk',
     category: 'Architecture',
     description:
-      'Led the migration of a legacy monolithic store to a modern microservices architecture using React and Node.js.',
-    accent: '#D49A5A',
+      'Stone bridge spans drawn in crisp fine-liner with rippled reflections beneath a vermilion sun.',
+    accent: '#D7433B',
   },
   {
-    id: 'ai-analytics',
-    index: '02',
-    title: 'AI Analytics Dashboard',
-    category: 'Data Visualization',
-    description:
-      'Built an interactive dashboard visualizing real-time AI predictions using D3.js, WebGL, and Python.',
-    accent: '#76DCE5',
-  },
-  {
-    id: 'mobile-fintech',
+    id: 'drifting-petals',
     index: '03',
-    title: 'Mobile FinTech App',
-    category: 'Mobile',
+    title: 'Drifting Blossom Study',
+    category: 'Botanical',
     description:
-      'Designed and developed a cross-platform mobile wallet app in React Native.',
-    accent: '#D49A5A',
+      'Delicate branch gesture balancing loose contour lines and pale sketched petals.',
+    accent: '#D7433B',
   },
   {
-    id: 'realtime-chat',
+    id: 'midnight-promenade',
     index: '04',
-    title: 'Real-time Chat Platform',
-    category: 'Real-time Systems',
+    title: 'Lanterns by the Quay',
+    category: 'Charcoal',
     description:
-      'Developed a low-latency WebSockets communication tool built for concurrent real-time messaging.',
-    accent: '#00AFC0',
+      'Deep charcoal walkway lifted with bright kneaded-eraser highlights and glowing reflections.',
+    accent: '#E62E6B',
   },
   {
-    id: 'crypto-tracker',
+    id: 'canopy-sketch',
     index: '05',
-    title: 'Crypto Tracker',
-    category: 'Web Application',
+    title: 'Gnarled Pine & Wind',
+    category: 'Ink Sketch',
     description:
-      'A live cryptocurrency tracking application leveraging public APIs and chart visualizations.',
-    accent: '#D49A5A',
+      'Expressive dry-pen bark textures framing distant quiet hills and birds in flight.',
+    accent: '#171717',
   },
   {
-    id: 'smart-home-iot',
+    id: 'sky-garden',
     index: '06',
-    title: 'Smart Home IoT Hub',
-    category: 'Connected Systems',
+    title: 'Towers Woven with Leaf',
+    category: 'Architecture',
     description:
-      'Centralized interface for controlling smart home devices via MQTT protocols.',
-    accent: '#76DCE5',
+      'Imaginative future spires sketched in fine line with terraced greenery and soft teal guide arcs.',
+    accent: '#2C8790',
   },
   {
-    id: 'social-media-app',
+    id: 'still-lagoon',
     index: '07',
-    title: 'Social Media Clone',
-    category: 'Full-Stack',
+    title: 'Ripples Beneath Timber',
+    category: 'Graphite',
     description:
-      'A full-stack social networking application featuring posts, likes, and real-time notifications.',
-    accent: '#6F9B58',
+      'Horizontal 2B pencil hatching capturing light dissolving gently across shallow dawn water.',
+    accent: '#2C8790',
   },
   {
-    id: 'ml-chatbot',
+    id: 'atelier-curve',
     index: '08',
-    title: 'ML Chatbot',
-    category: 'Applied AI',
+    title: 'Horizon Line Sketch',
+    category: 'Ink Sketch',
     description:
-      'Integrated NLP models to create an intelligent customer support chatbot.',
-    accent: '#76DCE5',
+      'Rapid contour study distilling skyline silhouettes down to essential expressive strokes.',
+    accent: '#171717',
   },
   {
-    id: 'booking-system',
+    id: 'spiral-stair',
     index: '09',
-    title: 'Booking System',
-    category: 'Operations',
+    title: 'Under the Glass Dome',
+    category: 'Architecture',
     description:
-      'A calendar and booking management system structured for local clinics.',
-    accent: '#6F9B58',
+      'Radial perspective study following curving balustrades up toward filtered daylight.',
+    accent: '#C9662B',
   },
   {
-    id: 'fitness-tracker',
+    id: 'wild-ferns',
     index: '10',
-    title: 'Fitness Tracker',
-    category: 'PWA',
+    title: 'Shoreline Reeds',
+    category: 'Botanical',
     description:
-      'Mobile-first progressive web app for logging workouts and tracking caloric intake.',
-    accent: '#D49A5A',
+      'Contour pencil study of wind-swept grasses rendered in alternating nib weights.',
+    accent: '#385E4A',
   },
   {
-    id: 'weather-cli',
+    id: 'blue-hour',
     index: '11',
-    title: 'Weather Forecast CLI',
-    category: 'Developer Tooling',
+    title: 'Solitary Crossing',
+    category: 'Charcoal',
     description:
-      'A lightweight, fast command-line interface tool for fetching weather data.',
-    accent: '#00AFC0',
+      'Minimal dark charcoal drawing centering a single illuminated footbridge in deep quiet.',
+    accent: '#E62E6B',
   },
   {
-    id: 'ar-navigation',
+    id: 'paper-clouds',
     index: '12',
-    title: 'AR Navigation',
-    category: 'Spatial Computing',
+    title: 'Drift & Horizon',
+    category: 'Graphite',
     description:
-      'An augmented reality pathfinding app built with React Native and ARKit.',
-    accent: '#76DCE5',
-  },
-];
-
-export const SERVICE_PILLARS: ServicePillar[] = [
-  {
-    id: 'digital-interfaces',
-    index: '01',
-    title: 'Digital Interfaces & Web Experiences',
-    problem:
-      'Slow, cluttered, or confusing websites lose trust before visitors ever understand the value of your product.',
-    solution:
-      'Human-centered UI/UX design paired with responsive, performance-focused frontend engineering.',
-    deliverable:
-      'Fast web applications, interactive 3D/WebGL showcases, and clear design systems ready for real audiences.',
-    whyItMatters:
-      'People stay longer, navigate effortlessly, and convert with confidence on every screen size.',
-    domains: ['Frontend Development', 'UI/UX Design', 'Performance Optimization'],
-  },
-  {
-    id: 'systems-cloud',
-    index: '02',
-    title: 'Backend Platforms & Cloud Architecture',
-    problem:
-      'Disconnected data, brittle monoliths, and manual deployments hold growing products back when demand shifts.',
-    solution:
-      'Well-structured APIs, thoughtful database architecture, fault-tolerant system design, and automated cloud delivery.',
-    deliverable:
-      'Maintainable backend services, reliable SQL/NoSQL schemas, and CI/CD pipelines built for longevity.',
-    whyItMatters:
-      'Your product remains dependable under real-world usage and easier for teams to evolve over time.',
-    domains: ['Backend Systems', 'Database Architecture', 'Cloud & DevOps', 'System Design'],
-  },
-  {
-    id: 'mobile-spatial',
-    index: '03',
-    title: 'Mobile & Interactive Products',
-    problem:
-      'Modern users expect seamless continuity between pocket-sized mobile apps and immersive desktop experiences.',
-    solution:
-      'Cross-platform mobile engineering alongside interactive 3D and spatial storytelling when it genuinely adds clarity.',
-    deliverable:
-      'Cross-platform mobile applications and real-time interactive environments tailored to user context.',
-    whyItMatters:
-      'You reach audiences naturally across devices with experiences people remember and return to.',
-    domains: ['Mobile Development', 'Game Development'],
-  },
-  {
-    id: 'security-delivery',
-    index: '04',
-    title: 'Security, Emerging Tech & Delivery',
-    problem:
-      'Shipping quickly without security foundations or clear planning introduces costly rework and user risk.',
-    solution:
-      'Secure coding practices, disciplined agile execution, and pragmatic adoption of decentralized or connected technologies.',
-    deliverable:
-      'Hardened application workflows, transparent sprint execution, and Web3/connected prototypes where appropriate.',
-    whyItMatters:
-      'Innovation stays grounded, trustworthy, and aligned with practical goals from concept to release.',
-    domains: ['Cyber Security', 'Blockchain', 'Agile Leadership'],
-  },
-];
-
-export const PROCESS_STAGES: ProcessStage[] = [
-  {
-    step: '01',
-    title: 'Discover',
-    summary: 'Explore the landscape, audience, and real context before making a single assumption.',
-    world: 'nature',
-  },
-  {
-    step: '02',
-    title: 'Understand',
-    summary: 'Clarify the core problem, essential user needs, and constraints that shape the solution.',
-    world: 'nature',
-  },
-  {
-    step: '03',
-    title: 'Plan',
-    summary: 'Turn insight into a clear architecture, scope, and sequence of milestones.',
-    world: 'city',
-  },
-  {
-    step: '04',
-    title: 'Design',
-    summary: 'Craft visual direction, interface hierarchy, and interactive flows with intention.',
-    world: 'city',
-  },
-  {
-    step: '05',
-    title: 'Build',
-    summary: 'Engineer resilient frontend, backend, and mobile systems with clean, maintainable structure.',
-    world: 'city',
-  },
-  {
-    step: '06',
-    title: 'Deliver',
-    summary: 'Validate performance, accessibility, and edge cases before releasing into the real world.',
-    world: 'smart',
-  },
-  {
-    step: '07',
-    title: 'Improve',
-    summary: 'Listen, measure real feedback, and refine continuously as needs evolve.',
-    world: 'smart',
+      'Feather-light shading framing generous untouched paper for calm visual breathing room.',
+    accent: '#77746E',
   },
 ];
 
 export const HACKATHONS: HackathonItem[] = [
   {
-    id: 'global-hack',
-    title: 'Global Hackathon',
-    award: '1st Place',
-    description: 'Built a decentralized identity application for Web3 verification.',
-    accent: '#D49A5A',
+    id: 'milestone-observation',
+    title: 'Gesture & Line',
+    award: 'Step 01 · Observation',
+    description:
+      'Loose thumbnail sketches capturing movement, rhythm, and raw emotion before any detail.',
+    accent: '#D7433B',
   },
   {
-    id: 'ai-hack',
-    title: 'AI Innovation Hack',
-    award: 'Top 5 Finalist',
-    description: 'Built an accessibility tool designed for visually impaired users.',
-    accent: '#76DCE5',
+    id: 'milestone-tonal',
+    title: 'Value & Shading',
+    award: 'Step 02 · Contrast',
+    description:
+      'Building depth through graphite grades, cross-hatching, blending stumps, and clean highlights.',
+    accent: '#D7433B',
   },
   {
-    id: 'climate-hack',
-    title: 'Climate Tech Hackathon',
-    award: 'Best UI/UX',
-    description: 'Developed a carbon tracking dashboard focused on clarity and usability.',
-    accent: '#6F9B58',
+    id: 'milestone-space',
+    title: 'Perspective & Scale',
+    award: 'Step 03 · Structure',
+    description:
+      'Anchoring arches, rooms, skylines, and natural paths with balanced vanishing points.',
+    accent: '#D7433B',
   },
   {
-    id: 'defcon-ctf',
-    title: 'DefCon Qualifier CTF',
-    award: 'Top 10%',
-    description: 'Annual Capture The Flag cybersecurity challenge performance.',
-    accent: '#00AFC0',
+    id: 'milestone-palette',
+    title: 'Subtle Accents',
+    award: 'Step 04 · Emphasis',
+    description:
+      'Adding a single whisper of vermilion, rose, or teal to draw the eye where the story breathes.',
+    accent: '#D7433B',
   },
   {
-    id: 'oss-fest',
-    title: 'Open Source Festival',
-    award: 'Best Overall Contributor',
-    description: 'Contributed key features across open source developer tools.',
-    accent: '#76DCE5',
+    id: 'milestone-voice',
+    title: 'Final Sheet',
+    award: 'Step 05 · Signature Finish',
+    description:
+      'Refining every contour, signing the margin, and preserving each sketch for framing or print.',
+    accent: '#D7433B',
   },
 ];
 
 export const CERTIFICATIONS: CertItem[] = [
-  { title: 'AWS Certified Solutions Architect', focus: 'Cloud Architecture' },
-  { title: 'Google Cloud Professional', focus: 'Scalable GCP Apps' },
-  { title: 'React Advanced Certification', focus: 'State & Frontend' },
-  { title: 'Certified Kubernetes Admin', focus: 'Container Orchestration' },
-  { title: 'Azure Fundamentals', focus: 'Cloud Services' },
-  { title: 'PMP Certification', focus: 'Project Management' },
-  { title: 'Certified Scrum Master', focus: 'Agile Delivery' },
-  { title: 'CISSP', focus: 'Information Security' },
-  { title: 'CompTIA Linux+', focus: 'Systems Administration' },
-  { title: 'MongoDB Certified', focus: 'Database Optimization' },
-  { title: 'Data Science Specialization', focus: 'ML & Analytics' },
-  { title: 'Oracle DB Master', focus: 'Enterprise Databases' },
+  { title: 'Graphite Pencils (2H–8B)', focus: 'Tonal Range' },
+  { title: 'Compressed & Vine Charcoal', focus: 'Bold Shadows' },
+  { title: 'Fine-Liner Ink Pens', focus: 'Crisp Linework' },
+  { title: 'Dip Pen & India Ink', focus: 'Expressive Strokes' },
+  { title: 'Cross-Hatching & Stippling', focus: 'Texture & Depth' },
+  { title: 'Kneaded & Precision Erasers', focus: 'Light Highlights' },
+  { title: 'Blending Stumps & Tissue', focus: 'Soft Gradients' },
+  { title: 'Sketchbook Composition', focus: 'Thumbnailing' },
+  { title: 'Perspective & Proportion', focus: 'Architectural Lines' },
+  { title: 'Botanical & Nature Sketching', focus: 'Organic Form' },
+  { title: 'Heavyweight Cotton Paper', focus: 'Archival Surface' },
+  { title: 'Fixative & Archival Framing', focus: 'Finished Works' },
 ];
-
-export const WHY_PRINCIPLES = [
-  {
-    index: '01',
-    title: 'Clarity Before Complexity',
-    body: 'Every decision starts from understanding what actually needs to be solved — never adding layers just to look clever.',
-  },
-  {
-    index: '02',
-    title: 'Quality in the Details',
-    body: 'From visual balance and readable typography to clean architecture and smooth motion, craft lives in what people feel effortlessly.',
-  },
-  {
-    index: '03',
-    title: 'Reliability Under Real Use',
-    body: 'Interfaces should stay fast, accessible, and predictable across desktop, tablet, mobile, and reduced-motion preferences.',
-  },
-  {
-    index: '04',
-    title: 'Thoughtful Problem-Solving',
-    body: 'Broad experience across frontend, backend, mobile, cloud, and security helps bridge design vision with practical execution.',
-  },
-  {
-    index: '05',
-    title: 'Clear Communication',
-    body: 'Progress stays transparent through every stage — translating complex technical tradeoffs into straightforward decisions.',
-  },
-  {
-    index: '06',
-    title: 'Long-Term Value',
-    body: 'Work is built to be maintained, adapted, and improved over time rather than discarded after launch.',
-  },
-];
-
-export const NAV_ITEMS = [
-  { id: 'home', label: 'Home', num: '01' },
-  { id: 'about', label: 'About', num: '02' },
-  { id: 'services', label: 'Services', num: '03' },
-  { id: 'process', label: 'Process', num: '04' },
-  { id: 'work', label: 'Work', num: '05' },
-  { id: 'contact', label: 'Contact', num: '06' },
-] as const;

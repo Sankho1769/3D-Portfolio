@@ -6,13 +6,12 @@ import { ARCHIVE_PROJECTS, type ArchiveProject } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const AI_PROJECT = ARCHIVE_PROJECTS.find((p) => p.id === 'ai-analytics')!;
+const FEATURED_STUDY = ARCHIVE_PROJECTS.find((p) => p.id === 'atelier-curve')!;
 
 /**
- * Directly inspired by video 00:40–00:54:
- *   Row of ink-drawn monitors against a sketched city skyline →
- *   scroll ZOOMS straight INTO the center monitor where a simulated cursor
- *   clicks "Approve" → "Approved ✓" and a live chart animates up!
+ * Interactive Sketchbook & Edition Preview Desk:
+ *   Scroll zooms into the framed canvas where a simulated cursor
+ *   toggles "Approve Study" → "Framed Edition ✓"!
  */
 export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: ArchiveProject) => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -71,7 +70,7 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
     <section
       id="studio"
       style={{ position: 'relative', backgroundColor: 'var(--paper-sky)', color: 'var(--ink)', overflow: 'hidden' }}
-      aria-label="Interactive Studio Showcase: AI Analytics Dashboard"
+      aria-label="Interactive Sketchbook Desk"
     >
       <div
         ref={stageRef}
@@ -103,7 +102,7 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
             className="font-display"
             style={{ fontSize: 'clamp(2.3rem, 4.8vw, 4rem)', fontWeight: 700, color: '#171717' }}
           >
-            AI Analytics <span style={{ fontStyle: 'italic', color: 'var(--evolution-smart-teal)' }}>Studio</span>
+            The Sketchbook <span style={{ fontStyle: 'italic', color: 'var(--evolution-smart-teal)' }}>Desk</span>
           </h2>
           <p
             style={{
@@ -116,13 +115,14 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
               display: 'inline-block',
             }}
           >
-            {AI_PROJECT.description}
+            {FEATURED_STUDY.description}
           </p>
         </div>
 
-        {/* Zooming Desk & Interactive Center Monitor */}
+        {/* Zooming Framed Canvas & Edition Preview */}
         <div
           ref={deskRef}
+          className="gentle-drift"
           style={{
             position: 'relative',
             zIndex: 2,
@@ -130,15 +130,15 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
             marginInline: 'auto',
           }}
         >
-          {/* Ink Monitor Bezel */}
+          {/* Woodblock Studio Frame */}
           <div
             style={{
-              background: '#111722',
-              color: '#F4F8FB',
-              border: '4px solid #111111',
-              borderRadius: '14px',
+              background: '#171717',
+              color: '#F4EFE5',
+              border: '4px solid #171717',
+              borderRadius: '10px',
               padding: '1.25rem',
-              boxShadow: '12px 12px 0 #111111',
+              boxShadow: '12px 12px 0 #171717',
               position: 'relative',
             }}
           >
@@ -148,35 +148,36 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                borderBottom: '1px solid rgba(244,239,229,0.16)',
                 paddingBottom: '0.7rem',
                 marginBottom: '1rem',
-                fontSize: '0.78rem',
+                fontSize: '0.76rem',
               }}
             >
-              <span style={{ fontWeight: 700, letterSpacing: '0.06em' }}>REAL-TIME PIPELINE</span>
-              <span style={{ color: '#60A5FA' }}>D3.js · WebGL · Python</span>
+              <span style={{ fontWeight: 700, letterSpacing: '0.1em' }}>SKETCHBOOK SHEET</span>
+              <span style={{ color: '#E9B2A9' }}>2B Graphite · Fine Liner</span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '1rem', alignItems: 'center' }}>
-              {/* Live SVG Chart */}
-              <div style={{ background: 'rgba(255,255,255,0.04)', padding: '0.9rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <p style={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#93C5FD', marginBottom: '0.5rem' }}>
-                  Model Inference Trend
+            <div className="studio-inner-grid">
+              {/* Minimalist Contour Sketch Preview */}
+              <div style={{ background: '#F4EFE5', color: '#171717', padding: '0.9rem', borderRadius: '4px', border: '1.5px solid #171717' }}>
+                <p style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#77746E', marginBottom: '0.45rem' }}>
+                  Horizon Contour Study
                 </p>
                 <svg viewBox="0 0 240 90" style={{ width: '100%', height: 'auto' }} aria-hidden="true">
-                  <path d="M0 78 L45 64 L85 68 L130 42 L175 46 L235 16" fill="none" stroke="#3B82F6" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="235" cy="16" r="5" fill="#60A5FA" />
+                  <circle cx="182" cy="30" r="18" fill="#D7433B" opacity="0.9" />
+                  <path d="M0 78 L46 48 L88 64 L132 32 L176 54 L240 40" fill="none" stroke="#171717" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M0 84 H240" stroke="#2C8790" strokeWidth="2" opacity="0.7" />
                 </svg>
               </div>
 
-              {/* Interactive Action Card (toggles Approve → Approved on scroll or click!) */}
-              <div style={{ background: 'rgba(255,255,255,0.05)', padding: '0.9rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', position: 'relative' }}>
-                <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.68)', marginBottom: '0.35rem' }}>
-                  E-Commerce Replatform
+              {/* Interactive Edition Approval Card */}
+              <div style={{ background: 'rgba(244,239,229,0.06)', padding: '0.9rem', borderRadius: '4px', border: '1px solid rgba(244,239,229,0.16)', position: 'relative' }}>
+                <p style={{ fontSize: '0.7rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#E9B2A9', marginBottom: '0.35rem' }}>
+                  Original Sheet
                 </p>
                 <p style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.8rem' }}>
-                  Microservices Route
+                  Signed Final Sketch
                 </p>
                 <button
                   type="button"
@@ -184,24 +185,24 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
                   style={{
                     width: '100%',
                     padding: '0.55rem 0.9rem',
-                    borderRadius: '6px',
+                    borderRadius: '4px',
                     fontWeight: 700,
                     fontSize: '0.82rem',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '0.4rem',
-                    background: approved ? '#22C55E' : '#1F6FEB',
+                    background: approved ? '#2C8790' : '#D7433B',
                     color: '#FFFFFF',
                     transition: 'background 0.25s ease',
                   }}
                 >
                   {approved ? (
                     <>
-                      Approved <Check size={15} />
+                      Ready to Frame <Check size={15} />
                     </>
                   ) : (
-                    'Approve'
+                    'Approve Sketch'
                   )}
                 </button>
 
@@ -225,22 +226,22 @@ export function FlagshipStudioMonitor({ onOpenArchive }: { onOpenArchive: (p: Ar
               </div>
             </div>
           </div>
-          {/* Monitor Stand */}
-          <div style={{ width: '96px', height: '24px', background: '#111111', margin: '0 auto' }} />
-          <div style={{ width: '210px', height: '10px', background: '#111111', margin: '0 auto', borderRadius: '4px' }} />
+          {/* Easel / Frame Stand */}
+          <div style={{ width: '96px', height: '24px', background: '#171717', margin: '0 auto' }} />
+          <div style={{ width: '210px', height: '10px', background: '#171717', margin: '0 auto', borderRadius: '4px' }} />
         </div>
 
         <div style={{ position: 'relative', zIndex: 2, marginTop: '2.2rem', display: 'flex', gap: '1.5rem' }}>
           <button
             type="button"
             className="ink-link"
-            style={{ color: 'var(--cobalt)' }}
-            onClick={() => onOpenArchive(AI_PROJECT)}
+            style={{ color: 'var(--evolution-smart-teal)' }}
+            onClick={() => onOpenArchive(FEATURED_STUDY)}
           >
-            Project notes
+            Study notes
           </button>
           <a href="#learning" className="ink-link">
-            Next project ↓
+            Next series ↓
           </a>
         </div>
       </div>

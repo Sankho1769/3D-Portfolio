@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from '../data/portfolio';
+import { SketchParticles } from './SketchParticles';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,6 +42,16 @@ export function FlagshipSafety({ onOpen }: { onOpen: (p: FlagshipProject) => voi
         .fromTo(titleRef.current, { x: -45, opacity: 0 }, { x: 0, opacity: 1, ease: 'power3.out', duration: 0.4 }, 0.14);
     });
 
+    mm.add('(max-width: 820px)', () => {
+      gsap.from(titleRef.current, {
+        y: 30,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: stageRef.current, start: 'top 74%', once: true },
+      });
+    });
+
     return () => mm.revert();
   }, []);
 
@@ -49,10 +60,11 @@ export function FlagshipSafety({ onOpen }: { onOpen: (p: FlagshipProject) => voi
       id="work"
       data-theme="dark"
       style={{ position: 'relative', backgroundColor: '#141313', color: '#F4EFE5', overflow: 'hidden' }}
-      aria-label="Flagship Project: Women Safety App"
+      aria-label="Featured Series: Nocturne Studies"
     >
       <div
         ref={stageRef}
+        className="mobile-bottom-align"
         style={{
           position: 'relative',
           minHeight: '100svh',
@@ -73,7 +85,10 @@ export function FlagshipSafety({ onOpen }: { onOpen: (p: FlagshipProject) => voi
           />
         </picture>
 
+        <SketchParticles variant="embers" count={22} />
+
         <div
+          className="mobile-scrim-dark"
           aria-hidden="true"
           style={{
             position: 'absolute',
@@ -97,15 +112,15 @@ export function FlagshipSafety({ onOpen }: { onOpen: (p: FlagshipProject) => voi
             <circle cx="1090" cy="365" r="34" fill="rgba(20,19,19,0.84)" stroke="#E62E6B" strokeWidth="2.5" />
             <text
               x="1090"
-              y="370"
+              y="369"
               textAnchor="middle"
               fill="#F4EFE5"
-              fontSize="13"
-              fontWeight="800"
-              letterSpacing="1.8"
+              fontSize="11"
+              fontWeight="700"
+              letterSpacing="1.6"
               fontFamily="Inter, sans-serif"
             >
-              SOS
+              NO. 01
             </text>
           </g>
         </svg>
@@ -122,7 +137,7 @@ export function FlagshipSafety({ onOpen }: { onOpen: (p: FlagshipProject) => voi
                 marginBottom: '0.75rem',
               }}
             >
-              Featured Work · 01
+              Featured Series · 01
             </p>
             <h2
               className="font-display"
@@ -135,14 +150,14 @@ export function FlagshipSafety({ onOpen }: { onOpen: (p: FlagshipProject) => voi
                 letterSpacing: '-0.02em',
               }}
             >
-              Women <span style={{ color: '#E62E6B' }}>Safety</span> App
+              Nocturne <span style={{ color: '#E62E6B' }}>Charcoal</span>
             </h2>
             <p style={{ marginTop: '1.25rem', fontSize: '1.05rem', color: 'rgba(244, 239, 229, 0.9)', maxWidth: '40ch' }}>
               {PROJECT.originalDescription}
             </p>
             <p style={{ marginTop: '0.7rem', fontSize: '0.92rem', color: 'rgba(244, 239, 229, 0.68)', maxWidth: '40ch' }}>
-              Prioritizing effortless one-tap alerts and immediate real-time location visibility
-              when clarity and speed matter most.
+              Layered charcoal shading lifted with fine white contour lines and a single warm
+              beacon along the water&apos;s edge.
             </p>
             <div style={{ marginTop: '2rem', display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
               <button
@@ -151,10 +166,10 @@ export function FlagshipSafety({ onOpen }: { onOpen: (p: FlagshipProject) => voi
                 style={{ color: '#FFFFFF', borderColor: '#E62E6B' }}
                 onClick={() => onOpen(PROJECT)}
               >
-                Project notes
+                Series notes
               </button>
               <a href="#medical" className="ink-link" style={{ color: 'rgba(244,239,229,0.72)' }}>
-                Next project ↓
+                Next series ↓
               </a>
             </div>
           </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from '../data/portfolio';
+import { SketchParticles } from './SketchParticles';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,6 +39,16 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
       );
     });
 
+    mm.add('(max-width: 820px)', () => {
+      gsap.from(copyRef.current, {
+        y: 30,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: stageRef.current, start: 'top 74%', once: true },
+      });
+    });
+
     return () => mm.revert();
   }, []);
 
@@ -45,10 +56,11 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
     <section
       id="medical"
       style={{ position: 'relative', backgroundColor: 'var(--evolution-paper)', color: 'var(--ink)', overflow: 'hidden' }}
-      aria-label="Flagship Project: Medical Application"
+      aria-label="Featured Series: Botanical Sanctuary"
     >
       <div
         ref={stageRef}
+        className="mobile-bottom-align"
         style={{
           position: 'relative',
           minHeight: '100svh',
@@ -67,8 +79,11 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
           />
         </picture>
 
+        <SketchParticles variant="petals" count={18} />
+
         {/* Soft open-left paper scrim (feathered smoothly with zero seam) */}
         <div
+          className="mobile-scrim-light"
           aria-hidden="true"
           style={{
             position: 'absolute',
@@ -79,7 +94,7 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
           }}
         />
 
-        {/* Subtle live teal ECG heartbeat wave gliding cleanly across the open lower water */}
+        {/* Delicate flowing teal water-ripple brush stroke gliding gently across the lower pond */}
         <svg
           viewBox="0 0 1440 840"
           preserveAspectRatio="xMidYMid slice"
@@ -87,19 +102,19 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
           aria-hidden="true"
         >
           <path
-            d="M780 732 L1380 732"
-            stroke="rgba(44, 135, 144, 0.28)"
+            d="M780 732 Q940 722 1080 734 T1380 728"
+            fill="none"
+            stroke="rgba(44, 135, 144, 0.3)"
             strokeWidth="1.5"
           />
           <path
             className="ecg-pulse"
-            d="M780 732 L925 732 L948 708 L972 758 L998 672 L1026 782 L1052 710 L1076 732 L1380 732"
+            d="M780 732 Q880 720 980 734 T1180 728 T1380 734"
             fill="none"
             stroke="#2C8790"
-            strokeWidth="3.5"
+            strokeWidth="3.2"
             strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity="0.92"
+            opacity="0.88"
           />
         </svg>
 
@@ -115,7 +130,7 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
                 marginBottom: '0.65rem',
               }}
             >
-              Featured Work · 02
+              Featured Series · 02
             </p>
             <h2
               className="font-display"
@@ -127,14 +142,14 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
                 color: 'var(--evolution-crimson)',
               }}
             >
-              Medical Application
+              Botanical &amp; Structure
             </h2>
             <p style={{ marginTop: '1.1rem', fontSize: '1.05rem', color: 'var(--ink-soft)' }}>
               {PROJECT.originalDescription}
             </p>
             <p style={{ marginTop: '0.75rem', fontSize: '0.92rem', color: 'var(--ink-muted)' }}>
-              Designed around calm workflows that connect ongoing health tracking with direct
-              patient–doctor telemedicine communication.
+              Built from light HB pencil guides, patient cross-hatching, and delicate ink
+              blossoms on textured cream paper.
             </p>
             <div style={{ marginTop: '1.8rem', display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
               <button
@@ -143,10 +158,10 @@ export function FlagshipMedical({ onOpen }: { onOpen: (p: FlagshipProject) => vo
                 style={{ color: 'var(--evolution-smart-teal)' }}
                 onClick={() => onOpen(PROJECT)}
               >
-                Project notes
+                Series notes
               </button>
               <a href="#studio" className="ink-link">
-                Next project ↓
+                Next series ↓
               </a>
             </div>
           </div>

@@ -26,7 +26,18 @@ const NAV_MAP: Record<string, string> = {
 export function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [isDarkBg, setIsDarkBg] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [modalItem, setModalItem] = useState<ModalProject | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const ids = Object.keys(NAV_MAP);
@@ -53,7 +64,7 @@ export function App() {
   return (
     <>
       <div className="paper-grain" aria-hidden="true" />
-      <InkNav activeSection={activeSection} isDarkBg={isDarkBg} />
+      <InkNav activeSection={activeSection} isDarkBg={isDarkBg} scrollProgress={scrollProgress} />
 
       <main>
         {/* 00:00 — Opening Sea, Rising Coral Sun, Parting Mountains & Gliding Sailboat */}

@@ -1,11 +1,36 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { ARCHIVE_PROJECTS, OWNER, type ArchiveProject } from '../data/portfolio';
 
-const FILTERS = ['All', 'Architecture', 'Mobile', 'Applied AI', 'Real-time Systems', 'Connected Systems'];
+gsap.registerPlugin(ScrollTrigger);
+
+const FILTERS = ['All', 'Ink Sketch', 'Graphite', 'Charcoal', 'Architecture', 'Botanical', 'Landscape'];
 
 export function ArchiveTrailScene({ onOpen }: { onOpen: (p: ArchiveProject) => void }) {
   const [filter, setFilter] = useState('All');
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from('.archive-card-anim', {
+        y: 26,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.05,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '.archive-cards-grid',
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   const items =
     filter === 'All'
@@ -15,6 +40,7 @@ export function ArchiveTrailScene({ onOpen }: { onOpen: (p: ArchiveProject) => v
   return (
     <section
       id="archive"
+      ref={sectionRef}
       style={{
         position: 'relative',
         zIndex: 2,
@@ -57,14 +83,14 @@ export function ArchiveTrailScene({ onOpen }: { onOpen: (p: ArchiveProject) => v
                 marginBottom: '0.5rem',
               }}
             >
-              Project Trail · From the Original 3D Room
+              Sketchbook Archive · Curated Studies
             </p>
             <h2
               id="archive-heading"
               className="font-display"
               style={{ fontSize: 'clamp(2.2rem, 4.4vw, 3.6rem)', fontWeight: 700, color: '#14241B' }}
             >
-              Twelve more <span style={{ fontStyle: 'italic', color: 'var(--sage)' }}>builds.</span>
+              Selected <span style={{ fontStyle: 'italic', color: 'var(--sage)' }}>sketches.</span>
             </h2>
           </div>
 
@@ -73,12 +99,12 @@ export function ArchiveTrailScene({ onOpen }: { onOpen: (p: ArchiveProject) => v
             className="ink-link"
             style={{ color: '#14241B' }}
           >
-            Walk the original 3D Room <ArrowUpRight size={14} />
+            Enter 3D Gallery Room <ArrowUpRight size={14} />
           </a>
         </div>
 
-        {/* Clean Filter Pills */}
-        <div role="tablist" aria-label="Filter projects" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}>
+        {/* Clean Filter Pills (horizontally swipeable on narrow screens) */}
+        <div role="tablist" aria-label="Filter sketches" className="archive-filter-bar">
           {FILTERS.map((cat) => {
             const active = filter === cat;
             return (
@@ -106,17 +132,12 @@ export function ArchiveTrailScene({ onOpen }: { onOpen: (p: ArchiveProject) => v
         </div>
 
         {/* Crisp Framed Ink Project Plaques */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
-            gap: '1.35rem',
-          }}
-        >
+        <div className="archive-cards-grid">
           {items.map((proj) => (
             <button
               key={proj.id}
               type="button"
+              className="archive-card-anim"
               onClick={() => onOpen(proj)}
               style={{
                 background: 'rgba(255, 255, 255, 0.94)',
